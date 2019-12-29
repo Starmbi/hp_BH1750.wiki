@@ -1,5 +1,5 @@
 ## Important to know
-* [working principle](/.working principle)
+* [working principle](/.working-principle)  
 * internal logic
 * timing
 
