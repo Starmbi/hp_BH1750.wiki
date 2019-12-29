@@ -11,7 +11,7 @@ The running measurement is not influenced because the value is only stored in th
 The running measurement is not influenced, the value is send to the sensor AND the next measurement will be done with the new *MTreg* if you do not set if explicit! This is done by the hardware!  
 
 ##Look at the asterisk above.  
-***Nearly all librarys treats this wrong!***
+*** Nearly all librarys treats this wrong!***
 
 
 
