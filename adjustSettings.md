@@ -5,7 +5,9 @@ This function also allows to start a short test measurement (~10 ms) and calcula
 ```c++
 bool adjustSettings(byte Percent = 50, bool forcePreShot = false);
 ```
-
-#result ```bool```
-returns true, if commumication 
-
+### result ```boolean``` ###
+*true* if communication was succssefull.  
+------------
+Parameter ```byte Percent = 50```
+This parameter adjusts the sensitivity.
+Please refer to 
