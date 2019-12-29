@@ -4,3 +4,6 @@ as this library only uses the *on time mode* the sensor enters *power down mode*
 ```c++
 bool powerOff();
 ```
+-----------
+##  result ```boolean``` 
+returns true if comunication was succsessful.
