@@ -5,9 +5,9 @@
 
 ## Init und Power Management
 * #### [init](./init) 
-* #### .reset()  
-* #### .powerOn()    
-* #### .powerOff()    
+* #### [reset](-/reset)  
+* #### powerOn    
+* #### powerOff    
 -----------
 ## settings    
 // gibt es beides?
