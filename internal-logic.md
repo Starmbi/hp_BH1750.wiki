@@ -8,7 +8,9 @@ The measurement is aborted and no new measurement is started.
 ### ...change the quality?
 The running measurement is not influenced because the value is only stored in the library for the next measurement*
 ### change the *MTreg*?
-The running measurement is not influenced, the value is send to the sensor AND the next measurement will be done with the new *MTreg* if you do not set if explicit!* This is done by the hardware!
+The running measurement is not influenced, the value is send to the sensor AND the next measurement will be done with the new *MTreg* if you do not set if explicit! This is done by the hardware!  
+
+##*Nearly all librarys treats this wrong!
 
 
 
