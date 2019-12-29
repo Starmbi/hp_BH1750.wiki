@@ -1,6 +1,6 @@
 ## internal logic  
 Even if you not want to program the senor at low level there are some things to mention:
-### What happens if you start a measurement and ...###
+### What happens if you start a measurement and ... ###
 ### ...do a reset?
 The measurement is aborted and no new measurement is started.  
 ### ... do a powerOn?
