@@ -4,7 +4,7 @@
 
 
 ## Init und Power Management
-* #### [init](./wiki/init) 
+* #### [init](./init) 
 * #### .reset()  
 * #### .powerOn()    
 * #### .powerOff()    
