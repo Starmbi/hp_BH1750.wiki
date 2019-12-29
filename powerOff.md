@@ -1,1 +1,6 @@
 ## powerOff  
+not used in this library.  
+as this library only uses the *on time mode* the sensor enters *power down mode* after measurement.  
+```c++
+bool powerOff();
+```
