@@ -10,12 +10,11 @@
 * [powerOff](./powerOff)    
 -----------
 ## settings  ####
-* [writeMTreg](./)
-* [setQuality](./)  
-* [adjustSettings](./)
-* [setTimeOffset](./)
-* [setTimeout](./)
-* [adjustSettings](./)
+* [adjustSettings](./adjustSettings)
+* [setQuality](./setQuality)
+* [setTimeout](./setTimeout)
+* [setTimeOffset](./setTimeOffset)
+* [writeMTreg](./writeMTreg)
 ----------
 ## start measurement ####
 * [startMeasure](./)
