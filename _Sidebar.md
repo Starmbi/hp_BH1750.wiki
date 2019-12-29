@@ -1,5 +1,5 @@
 ## Init und Power Management
-* #### [init]  
+* #### [init](https://github.com/Starmbi/WikiTest/wiki/init) 
 * #### .reset()  
 * #### .powerOn()    
 * #### .powerOff()    
