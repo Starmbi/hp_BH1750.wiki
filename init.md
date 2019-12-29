@@ -1,11 +1,14 @@
 # init  
+This function sets the address to this Sensor and resets the timing values according to the datasheet so the most pessimistic values.
+This will ensure that you always get valid results.
 
 ```C++
 bool init(byte address);
 bool init(byte address, TwoWire *myWire);
 ```
+--------
 ### result ```boolean``` ###
-if a device found at the address.
+*true* if a device found at the address.
   
 -----
 
@@ -27,12 +30,15 @@ So just call:
 bool avail = BH1750_1.init(toPower);
 bool avail = BH1750_2.init(toGround);  
 ```
+No check for correct address.
+
 -----------
 ### parameter ```TwoWire *myWire```  
 Optional parameter.  
-If not set the standard wire object is used.
-for ESP32 you can use one of the two wire objects, so you are able to work with up to 4 Sensors.  
+If not set the standard wire object is used.  
+For ESP32 you can use one of the two wire objects, so you are able to work with up to 4 Sensors.  
 For ESP8266 you may use different pin than the standard pins.  
-if you have a compatible *software library* for wire, you can pass these object to TwoWire without needing change this library.  
+If you have a compatible *software library* for wire, you can pass this object to ```TwoWire``` without changing this library.  
 You can drive this device in *fast wire mode* with ```wire.setClock(400000);``` instead of standard (100000);  
 You may even switch this while running your code.  
+
