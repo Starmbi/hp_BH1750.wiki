@@ -1,6 +1,6 @@
 not needed for externally use.
 The sensor switches on automatically when a new measurement is started.  
-Only needed before the command [```reset```](/reset)
+Only needed before the command [```reset```](../reset)
 ```c++
 bool powerOn();
 ```
