@@ -4,10 +4,11 @@
 * timing
 
 ## Init und Power Management
-* #### [init](./init) 
-* #### [reset](./reset)  
-* #### [powerOn](./powerOn)    
-* #### [powerOff](./powerOff)    
+#### 
+* [init](./init) 
+* [reset](./reset)  
+* [powerOn](./powerOn)    
+* [powerOff](./powerOff)    
 -----------
 ## settings  
 
