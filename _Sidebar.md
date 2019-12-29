@@ -1,3 +1,8 @@
+## Important to know
+* internal logic
+* timing
+
+
 ## Init und Power Management
 * #### [init](https://github.com/Starmbi/WikiTest/wiki/init) 
 * #### .reset()  
@@ -41,3 +46,6 @@
 #### .getReads
 #### .getTime
 #### .getMTregTime 
+## Hacking the sensor
+* adjust MTreg
+* timing at saturation
