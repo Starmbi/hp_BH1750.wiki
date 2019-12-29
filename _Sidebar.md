@@ -3,8 +3,7 @@
 * internal logic
 * timing
 
-## Init und Power Management
-#### 
+## Init und Power Management #### 
 * [init](./init) 
 * [reset](./reset)  
 * [powerOn](./powerOn)    
