@@ -1,6 +1,6 @@
 ## Important to know
 * [working principle](./working-principle)  
-* internal logic
+* [internal logic](./internal-logic)
 * timing
 
 ## Init und Power Management #### 
