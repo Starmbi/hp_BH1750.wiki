@@ -5,7 +5,7 @@
 
 ## Init und Power Management
 * #### [init](./init) 
-* #### [reset](-/reset)  
+* #### [reset](./reset)  
 * #### powerOn    
 * #### powerOff    
 -----------
