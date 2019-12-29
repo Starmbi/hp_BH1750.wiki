@@ -1,7 +1,7 @@
 ## Important to know
+* working principle
 * internal logic
 * timing
-
 
 ## Init und Power Management
 * #### [init](./init) 
