@@ -6,12 +6,11 @@
 ## Init und Power Management
 * #### [init](./init) 
 * #### [reset](./reset)  
-* #### powerOn    
-* #### powerOff    
+* #### [powerOn](./powerOn)    
+* #### [powerOff](./powerOff)    
 -----------
-## settings    
-// gibt es beides?
-#### .setMtreg  
+## settings  
+
 #### .writeMTreg
 #### .setQuality  
 #### .adjustSettings
