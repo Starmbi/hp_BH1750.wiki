@@ -10,4 +10,4 @@ bool adjustSettings(byte Percent = 50, bool forcePreShot = false);
 ------------
 Parameter ```byte Percent = 50```
 This parameter adjusts the sensitivity.
-Please refer to 
+Please [refer to](../working-principle#autoranging-function)
