@@ -26,11 +26,13 @@ So just call:
 ```C++
 bool avail = BH1750_1.init(toPower);
 bool avail = BH1750_2.init(toGround);  
-
+```
 -----------
 ### parameter ```TwoWire *myWire```  
-Optional parameter.
+Optional parameter.  
 If not set the standard wire object is used.
-for ESP32 you can use one of the two wire objects, so you are able to work with up to 4 Sensors.
-For ESP8266 you may use different pin than the standard pins.
-if you have a compatible *software library* for wire, you can pass these object to TwoWire without needing change this library.
+for ESP32 you can use one of the two wire objects, so you are able to work with up to 4 Sensors.  
+For ESP8266 you may use different pin than the standard pins.  
+if you have a compatible *software library* for wire, you can pass these object to TwoWire without needing change this library.  
+You can drive this device in *fast wire mode* with ```wire.setClock(400000);``` instead of standard (100000);  
+You may even switch this while running your code.  
