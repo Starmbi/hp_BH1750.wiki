@@ -11,40 +11,40 @@
 -----------
 ## settings  
 
-#### .writeMTreg
-#### .setQuality  
-#### .adjustSettings
-#### .setTimeOffset
-#### .setTimeout
-#### .adjustSettings
+#### [writeMTreg](./)
+#### [setQuality](./)  
+#### [adjustSettings](./)
+#### [setTimeOffset](./)
+#### [setTimeout](./)
+#### [adjustSettings](./)
 ----------
 ## start measurment
-#### .startMeasure
+#### [startMeasure[(./)
 --------------
 ## get result
-#### .hasValue
-#### .getRaw
-#### .getLux
-#### .processed
+#### [hasValue](./)
+#### [getRaw](./)
+#### [getLux](./)
+#### [processed](./)
 ------------
 ## Calibration
-#### .calibrateTiming
-#### .setTiming
-#### .getTimings
-#### .setTimings
+#### [calibrateTiming](./)
+#### [setTiming](./)
+#### [getTimings](./)
+#### [setTimings](./)
 -------------
 ## Utilities
-#### .calcLux
-#### .convertTimeToMTreg
-#### .calcSettings
+#### [calcLux](./)
+#### [convertTimeToMTreg](./)
+#### [calcSettings](./)
 ------------
 ## Propertys
-#### .getQuality
-#### .getTimeOffset
-#### .getMTreg
-#### .getReads
-#### .getTime
-#### .getMTregTime 
+#### [getQuality](./)
+#### [getTimeOffset](./)
+#### [getMTreg](./)
+#### [getReads](./)
+#### [getTime](./)
+#### [getMTregTime](./) 
 ## Hacking the sensor
-* adjust MTreg
-* timing at saturation
+#### [adjust MTreg](./)
+#### [timing at saturation](./)
