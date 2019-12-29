@@ -5,5 +5,5 @@ Only needed before the command [```reset```](/reset)
 bool powerOn();
 ```
 -----------
-##result ```boolean``` 
+##  result ```boolean``` 
 returns true if comunication was succsessful.
