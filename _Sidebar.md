@@ -9,42 +9,41 @@
 * [powerOn](./powerOn)    
 * [powerOff](./powerOff)    
 -----------
-## settings  
-
-#### [writeMTreg](./)
-#### [setQuality](./)  
-#### [adjustSettings](./)
-#### [setTimeOffset](./)
-#### [setTimeout](./)
-#### [adjustSettings](./)
+## settings  ####
+* [writeMTreg](./)
+* [setQuality](./)  
+* [adjustSettings](./)
+* [setTimeOffset](./)
+* [setTimeout](./)
+* [adjustSettings](./)
 ----------
-## start measurment
-#### [startMeasure[(./)
+## start measurement ####
+* [startMeasure](./)
 --------------
-## get result
-#### [hasValue](./)
-#### [getRaw](./)
-#### [getLux](./)
-#### [processed](./)
+## get result ####
+* [hasValue](./)
+* [getRaw](./)
+* [getLux](./)
+* [processed](./)
 ------------
-## Calibration
-#### [calibrateTiming](./)
-#### [setTiming](./)
-#### [getTimings](./)
-#### [setTimings](./)
+## Calibration ####
+* [calibrateTiming](./)
+* [setTiming](./)
+* [getTimings](./)
+* [setTimings](./)
 -------------
-## Utilities
-#### [calcLux](./)
-#### [convertTimeToMTreg](./)
-#### [calcSettings](./)
+## Utilities ####
+* [calcLux](./)
+* [convertTimeToMTreg](./)
+* [calcSettings](./)
 ------------
-## Propertys
-#### [getQuality](./)
-#### [getTimeOffset](./)
-#### [getMTreg](./)
-#### [getReads](./)
-#### [getTime](./)
-#### [getMTregTime](./) 
-## Hacking the sensor
-#### [adjust MTreg](./)
-#### [timing at saturation](./)
+## Properties #### 
+* [getQuality](./)
+* [getTimeOffset](./)
+* [getMTreg](./)
+* [getReads](./)
+* [getTime](./)
+* [getMTregTime](./) 
+## Hacking the sensor ####
+* [adjust MTreg](./)
+* [timing at saturation](./)
