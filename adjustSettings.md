@@ -10,7 +10,8 @@ bool adjustSettings(byte Percent = 50, bool forcePreShot = false);
 
 *true* if communication was succssefull.  
 
-------------
+--------
+
 ### Parameter ```byte Percent = 50```
 This parameter adjusts the sensitivity.
 With *50%* (default) the MTreg is adjusted so that the expected value is in the middle of the range.  
@@ -19,9 +20,11 @@ This provides better resolution, but it is easier for the next value to exeed th
 Please refer to [auto ranging](./working-principle#autoranging-function) for more information.  
 If this happens, this function does a short measurement in lowest sensitivity in order to get a rough idea of the value and adjusts the *MTreg* and quality to achieve the required accuracy.  
 Of course, at the minimum of 0.11 lux the even the highest *MTreg* can not guarantee the desired percent.  
-so the % would be 1/65535*100= 0.00015%  
+So the % would be 1/65535*100= 0.00015%  
 The same applies to the highest Value. Here the percent will be 100%  
-------------  
+
+--------
+  
 ## Parameter ```bool forcePreShot = false```
 If this parameter is ```false```the function will behave as described above.  
 if ```forcePreShot``` is ```true``` then every time a short measurement with lowest quality and lowest *MTreg* will be started first. From this result the optimum *MTreg* will be calculated.
