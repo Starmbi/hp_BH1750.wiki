@@ -17,6 +17,10 @@ The deviation is about 1-2 milliseconds. This is not much, but considerable.
 Also strongly fluctuating brightness values shorten the conversion time.  
 The biggest impact has saturation. Then the sensor is much faster than usual.**   
 
+With a ESP8266 i get even at the same lighting condition a small deviation in sampling time.
+As the accuracy of the sampling time simply depends on the polling interval i assume, the the MCU does some internally stuff which disturbs the timing.  
+Useful tools to study this behaviour are functions [getTime](./getTime) and [getReads](./getReads).
+
 We can use the last behavior to get even brighter lux values than the sensor normally offers.  
 See [timing at saturation](./timing-at-saturation).  
 I you calibrate the sensor at light conditions were you want to measure. the calibration is quite good.
