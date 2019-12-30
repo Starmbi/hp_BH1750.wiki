@@ -11,8 +11,7 @@ bool adjustSettings(byte Percent = 50, bool forcePreShot = false);
 *true* if communication was succssefull.  
 
 ------------
-
-## Parameter ```byte Percent = 50``` ##  
+## Parameter ```byte Percent = 50```
 This parameter adjusts the sensitivity.
 With *50%* (default) the MTreg is adjusted so that the expected value is in the middle of the range.  
 If you set the value to 90% the MTreg is set so that the value is near the upper limit of the range.  
