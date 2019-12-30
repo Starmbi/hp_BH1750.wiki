@@ -40,16 +40,17 @@ But the conversion time of ```LOW``` is 7.5 times faster than ```HIGH``` (442 ms
 The drawback is the resolution: ```LOW``` x is 4 times less sensitive:  
  
 With quality ```HIGH``` you will read raw data like: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...  
-With quality ```LOW ``` you will read raw data like: 0, 0, 0, 0, 4, 4, 4, 4, 8, 8, ... 
-So at ```LOW``` you can only read values as multiples of 4. E.g. 3 or 7 is not possible.
+With quality ```LOW ``` you will read raw data like: 0, 0, 0, 0, 4, 4, 4, 4, 8, 8, ...  
+So at ```LOW``` you can only read values as multiples of 4, e.g. *3* or *7* is not possible.
 
 As you can see in the table Quality ```HIGH2``` has only the half of the range of ```HIGH``` or ```LOW```.  
 But the resolution is twice as high.
-The datasheet recommends the use of ''' HIGH2''', but when the value is saturated, you have to switch to ```HIHG```.
+The datasheet recommends the use of ''' HIGH2''', but when the value is saturated, you have to switch to ```HIGH```.
 
 ### Examples and hints:  
 
 There are several ways to set this value.
-Every time the  value is used for further measurements.
-For example you can set the Quality at ```startMeasure(BH1750_HIGH2, MTregDefault)``` the call ```startMeasure()``` with empty brackets will use the same settings set before. 
+Every time the value will be stored and used for further measurements.
+For example you can set the Quality at ```startMeasure(BH1750_HIGH2, MTregDefault)```.  
+The call ```startMeasure()``` with empty brackets will use the same settings set before. 
 
