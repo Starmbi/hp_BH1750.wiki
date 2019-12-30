@@ -43,6 +43,14 @@
 * [getReads](./)
 * [getTime](./)
 * [getMTregTime](./) 
+* [saturated](./)
+## Constants and datatstructures####
+* [saturated](./)
+* [Quality](./)
+* [CalResult](./)
+* [Timing](./)
+* [MTregLimit](./)
+* [Address](./)
 ## Hacking the sensor ####
 * [adjust MTreg](./)
 * [timing at saturation](./)
