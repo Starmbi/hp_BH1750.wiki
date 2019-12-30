@@ -34,8 +34,18 @@ Here a table for comparison of the range and precision of different MTreg's and 
 
 Internal each *Quality* can provide the brightness as a 16-bit value (0-65535)
 
-**LOW** and **HIGH** has the same range of Lux (have a look to the table) and also the lux calculation is the same.
-But LOW is has 4 times lower resolution. 
+First let's explain the difference between quality ```LOW``` and ```HIGH```  
+As you can see: quality ```LOW``` and quality ```HIGH``` have the same range (highest lux).  
+But the conversion time of ```LOW``` is 7.5 times faster than ```HIGH``` (442 ms against 59ms at MTreg 254).  
+The drawback is the resolution: ```LOW``` x is 4 times less sensitive:  
+ 
+With quality ```HIGH``` you will read raw data like: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...  
+With quality ```LOW ``` you will read raw data like: 0, 0, 0, 0, 4, 4, 4, 4, 8, 8, ... 
+So at ```LOW``` you can only read values as multiples of 4. E.g. 3 or 7 is not possible.
+
+As you can see in the table Quality ```HIGH2``` has only the half of the range of ```HIGH``` or ```LOW```.  
+But the resolution is twice as high.
+The datasheet recommends the use of ''' HIGH2''', but when the value is saturated, you have to switch to ```HIHG```.
 
 ### Examples and hints:  
 
