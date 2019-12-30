@@ -17,7 +17,7 @@
 * [writeMTreg](./writeMTreg)
 ----------
 ## start measurement ####
-* [startMeasure](./)
+* [startMeasure](./startMeasure)
 --------------
 ## get result ####
 * [hasValue](./)
