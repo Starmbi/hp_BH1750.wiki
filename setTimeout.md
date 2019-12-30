@@ -26,7 +26,7 @@ Until we get no value higher than zero (0), the measurement is not finished yet.
 
 This works very well, but what if the new value is really zero because it is very dark?  
 As we know the conversion time than we can assume, that this value is really zero!  
-But even with a [calibrated](./setCalibrationTime) the conversion time may differ a little. See [here](./timing).  
+But even with a [calibrated](./setCalibrationTime) Sensor the conversion time may differ a little. See [here](./timing).  
 So to be sure to get a true zero we can use a adjustable timeout.  
 
 What happens after you start a measurement and ask the sensor for a new value?  
