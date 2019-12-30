@@ -43,7 +43,7 @@ With quality ```HIGH``` you will read raw data like: 0, 1, 2, 3, 4, 5, 6, 7, 8, 
 With quality ```LOW ``` you will read raw data like: 0, 0, 0, 0, 4, 4, 4, 4, 8, 8, ...  
 So at ```LOW``` you can only read values as multiples of 4, e.g. *3* or *7* is not possible.
 
-As you can see in the table Quality ```HIGH2``` has only the half of the range of ```HIGH``` or ```LOW```.  
+As you can see in the table, Quality ```HIGH2``` has only the half of the range of ```HIGH``` or ```LOW```.  
 But the resolution is twice as high.
 The datasheet recommends the use of ''' HIGH2''', but when the value is saturated, you have to switch to ```HIGH```.
 
