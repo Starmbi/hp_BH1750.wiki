@@ -21,13 +21,16 @@ Please refer to [auto ranging](./working-principle#autoranging-function) for mor
 If this happens, this function does a short measurement in lowest sensitivity in order to get a rough idea of the value and adjusts the *MTreg* and quality to achieve the required accuracy.  
 Of course, at the minimum of 0.11 lux the even the highest *MTreg* can not guarantee the desired percent.  
 so the % would be 1/65535*100= 0.00015%  
-The same applies to the highest Value. Here the percent will bee 100%  
+The same applies to the highest Value. Here the percent will be 100%  
 Here a code snippet:  
 ```c++
 void loop()
 {
   if (BH1750.hasValue() == true) {    // non blocking reading
+    unsigned int raw = BH1750.getRaw();    
     float V = BH1750.getLux();
+    if (raw == saturated) Serial.print("*");
+    Serial.println(V);
     sens.adjustSettings(90);    
     BH1750.startMeasure();
   }
