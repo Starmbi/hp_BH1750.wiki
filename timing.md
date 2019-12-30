@@ -11,12 +11,17 @@ So, in the best case we only need one query to the sensor to get the value as fa
 If you play around with the sensor and do several calibrations you will note that the timings can differ a little.
 i highly recommend to execute the sketch ***TestSuite.ino*** in the example folder.
 Here you can try all function that this library offers, while the senor is running.
-The deviation is about 1-2 milliseconds. This is not much, but considerable.
-I found out, that conversion time at darker contitions is a little bit faster!
-Also strongly fluctuating brightness values shorten the conversion time.
-The biggest impact has saturation. Then the sensor is much faster than usual.
-We can use this behavior to get even brighter lux values than the sensor normally offers.
-See [
+The deviation is about 1-2 milliseconds. This is not much, but considerable.  
+
+**I found out, that conversion time at darker conditions is a little bit faster!  
+Also strongly fluctuating brightness values shorten the conversion time.  
+The biggest impact has saturation. Then the sensor is much faster than usual.**   
+
+We can use the last behavior to get even brighter lux values than the sensor normally offers.
+See [timing at saturation](./timing-at-saturation).  
+
+If you need this 1-2 milliseconds you may use the function [setTimeOffsett](./setTimeOffset).  
+
 
 
 #So it makes sense 
