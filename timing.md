@@ -17,7 +17,7 @@ The deviation is about 1-2 milliseconds. This is not much, but considerable.
 Also strongly fluctuating brightness values shorten the conversion time.  
 The biggest impact has saturation. Then the sensor is much faster than usual.**   
 
-We can use the last behavior to get even brighter lux values than the sensor normally offers.
+We can use the last behavior to get even brighter lux values than the sensor normally offers.  
 See [timing at saturation](./timing-at-saturation).  
 
 If you need this 1-2 milliseconds you may use the function [setTimeOffsett](./setTimeOffset).  
