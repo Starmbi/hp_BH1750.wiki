@@ -12,7 +12,8 @@ bool adjustSettings(byte Percent = 50, bool forcePreShot = false);
 
 ------------
 
-Parameter ```byte Percent = 50```
+## Parameter ```byte Percent = 50```
+
 This parameter adjusts the sensitivity.
 With *50%* (default) the MTreg is adjusted so that the expected value is in the middle of the range.  
 If you set the value to 90% the MTreg is set so that the value is near the upper limit of the range.  
@@ -22,6 +23,11 @@ If this happens, this function does a short measurement in lowest sensitivity in
 Of course, at the minimum of 0.11 lux the even the highest *MTreg* can not guarantee the desired percent.  
 so the % would be 1/65535*100= 0.00015%  
 The same applies to the highest Value. Here the percent will be 100%  
+------------  
+## Parameter ```bool forcePreShot = false```
+If this parameter is ```false```the function will behave as described above.  
+if ```forcePreShot``` is ```true``` then every time a short measurement with lowest quality and lowest *MTreg* will be started first. From this result the optimum *MTreg* will be calculated.
+This is useful if the time intervals between the measurements are large, as larger fluctuations in brightness can occur.
 
 Here a code snippet:  
 ```c++
@@ -40,9 +46,9 @@ void loop()
 ```
 in this non-blocking example we get the last Lux value with ```float V = BH1750.getLux()```.  
 To check if the value is saturated, it is easiest to check the raw value with ``` unsigned int raw = BH1750.getRaw();    ```   
-If the Sensor was saturated we print =a asterisk after the value.  ``` if (raw == Saturated) Serial.print("*");```
+If the Sensor was saturated we print a asterisk (*) after the value.  ``` if (raw == Saturated) Serial.print("*");```  
 ```**S**aturated``` (with a upper-case "S") is a constant with value 65535.
-but you can write it shorter and more elegantly:  
+But you can write it shorter and more elegantly:  
 ```C++
 void loop()
 {
