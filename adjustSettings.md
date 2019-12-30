@@ -29,12 +29,29 @@ void loop()
   if (BH1750.hasValue() == true) {    // non blocking reading
     unsigned int raw = BH1750.getRaw();    
     float V = BH1750.getLux();
-    if (raw == saturated) Serial.print("*");
     Serial.println(V);
-    sens.adjustSettings(90);    
+    if (raw == Saturated) Serial.print("*");    
+    BH1750.adjustSettings(90);    
     BH1750.startMeasure();
   }
   //  do a lot of other stuff here...
 }
 ```
-
+in this non-blocking example we get the last Lux value with ```float V = BH1750.getLux()```.  
+To check if the value is saturated, it is easiest to check the raw value with ``` unsigned int raw = BH1750.getRaw();    ```   
+If the Sensor was saturated we print =a asterisk after the value.  ``` if (raw == Saturated) Serial.print("*");```
+```**S**aturated``` (with a upper-case "S") is a constant with value 65535.
+but you can write it shorter and more elegantly:
+```C++
+void loop()
+{
+  if (BH1750.hasValue() == true) {    // non blocking reading
+  if (!BH1750.saturated()) Serial.println(BH1750.getLux());    
+  BH1750.adjustSettings(90);    
+  BH1750.startMeasure();
+  }
+  //  do a lot of other stuff here...
+}
+```
+Here we use a function ```**s**aturated()``` with a lower-case "s" and ask the sensor if the last value is saturated.  
+Instead of printing a asterisk here we ignore the saturated value from printing.  
