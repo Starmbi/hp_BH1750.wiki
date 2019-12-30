@@ -19,9 +19,5 @@ The biggest impact has saturation. Then the sensor is much faster than usual.**
 
 We can use the last behavior to get even brighter lux values than the sensor normally offers.  
 See [timing at saturation](./timing-at-saturation).  
-
-If you need this 1-2 milliseconds you may use the function [setTimeOffsett](./setTimeOffset).  
-
-
-
-#So it makes sense 
+I you calibrate the sensor at light conditions were you want to measure. the calibration is quite good.
+But if you really need the fastest results you may use the function [setTimeOffsett](./setTimeOffset).  
