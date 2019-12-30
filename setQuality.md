@@ -48,6 +48,8 @@ But the resolution is twice as high.
 The datasheet recommends the use of ''' HIGH2''', but when the value is saturated, you have to switch to ```HIGH```.
 This Library offers a [Auto ranging](./adjustSettings) function, that con do the switching for you.
 
+----
+
 ### Examples and hints:  
 
 There are several ways to set this value.  
