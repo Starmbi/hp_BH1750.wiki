@@ -50,8 +50,8 @@ This Library offers a [Auto ranging](./adjustSettings) function, that con do the
 
 ### Examples and hints:  
 
-There are several ways to set this value.
-Every time the value will be stored and used for further measurements.
+There are several ways to set this value.  
+Every time the value will be stored and used for further measurements.  
 For example you can set the Quality at ```startMeasure(BH1750_HIGH2, MTregDefault)```.  
 The call ```startMeasure()``` with empty brackets will use the same settings set before. 
 
