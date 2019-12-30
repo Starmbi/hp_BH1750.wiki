@@ -43,9 +43,9 @@
 * [getReads](./)
 * [getTime](./)
 * [getMTregTime](./) 
-* [saturated](./)
-## Constants and datatstructures####
-* [saturated](./)
+* [**s**aturated](./)
+## Constants and datatstructures ####
+* [**S**aturated](./)
 * [Quality](./)
 * [CalResult](./)
 * [Timing](./)
