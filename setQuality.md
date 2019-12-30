@@ -1,0 +1,1 @@
+void setQuality(Quality quality);
