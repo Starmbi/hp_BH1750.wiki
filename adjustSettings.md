@@ -25,12 +25,15 @@ The same applies to the highest Value. Here the percent will be 100%
 
 --------
   
-## Parameter ```bool forcePreShot = false```
+### Parameter ```bool forcePreShot = false```
 If this parameter is ```false```the function will behave as described above.  
 if ```forcePreShot``` is ```true``` then every time a short measurement with lowest quality and lowest *MTreg* will be started first. From this result the optimum *MTreg* will be calculated.
-This is useful if the time intervals between the measurements are large, as larger fluctuations in brightness can occur.
+This is useful if the time intervals between the measurements are large, as larger fluctuations in brightness can occur.  
 
-Here a code snippet:  
+-----
+
+### Examples and hints:  
+
 ```c++
 void loop()
 {
