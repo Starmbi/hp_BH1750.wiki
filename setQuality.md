@@ -46,6 +46,7 @@ So at ```LOW``` you can only read values as multiples of 4, e.g. *3* or *7* is n
 As you can see in the table, Quality ```HIGH2``` has only the half of the range of ```HIGH``` or ```LOW```.  
 But the resolution is twice as high.
 The datasheet recommends the use of ''' HIGH2''', but when the value is saturated, you have to switch to ```HIGH```.
+This Library offers a [Auto ranging](/adjustSettings) function, that con do the switching for you.
 
 ### Examples and hints:  
 
