@@ -48,7 +48,7 @@ void loop()
   //  do a lot of other stuff here...
 }
 ```
-in this non-blocking example we get the last Lux value with ```float V = BH1750.getLux()```.  
+In this non-blocking example we get the last Lux value with ```float V = BH1750.getLux()```.  
 To check if the value is saturated, it is easiest to check the raw value with ``` unsigned int raw = BH1750.getRaw();    ```   
 If the Sensor was saturated we print a asterisk (*) after the value.  ``` if (raw == Saturated) Serial.print("*");```  
 ```**S**aturated``` (with a upper-case "S") is a constant with value 65535.
