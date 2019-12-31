@@ -1,6 +1,8 @@
 # calibrateTiming  
-This function sets the address to this Sensor and resets the timing values according to the datasheet so the most pessimistic values.
-This will ensure that you always get valid results.
+#### If you always use blocking reads or the non-blocking [hasValue](./hasValue) with ```forceSensor = true``` you don't need a calibration!
+As each BH1750 have a different timing behaviour is it advisable to to determine the time response and use this for future measurements.  
+This is done by this function. After calibration you can use any combination of [Quality](./setQuality) and [*MTreg*](./setMtreg) with fastest response.  
+The sensor will work up to 50% faster.  
 
 ```C++
  byte calibrateTiming(byte highMTreg = MTregHigh, byte lowMTreg = MTregLow);
@@ -19,36 +21,45 @@ enum CalResult
   CAL_COMMUNICATION_ERROR = 4,
 };
 ```
-For a calibration we need appropriate lighting conditions
-For the best result, the maximum intensity should be below 14.836 Lux.  
-Then the calibration will use the highest sensitivity, a *MTreg* value of 254  
-and the lowest sensitivity, a *MTreg* value of 31.
-As result you will get ```CAL_OK = 0```  
+For a calibration we need appropriate lighting conditions.  
 
-If the light is brighter, then this function will reduce the high *MTreg* value until no saturation will occur.
-You will get a valid calibration but possibly with a reduced accuracy.
-You can read the high sensitivity *MTreg* called ```highMTreg``` with [getTiming()](./getTiming)  
+For the best result, the maximum intensity should be below 14.836 Lux.  
+Then the calibration will use the highest sensitivity, a *MTreg* value of 254.  
+and the lowest sensitivity, a *MTreg* value of 31.  
+As result you will get ```CAL_OK = 0```.  
+
+If the light is brighter, then this function will reduce the high *MTreg* value until no saturation will occur.  
+You will get a valid calibration but possibly with a reduced accuracy.  
+You can read the high sensitivity *MTreg* called ```highMTreg``` with [getTiming()](./getTiming).  
 To be warned you get the result ```CAL_MTREG_CHANGED = 1```.  
 
-If the light exceeds the maximum brightness (121557 Lux) even a reduced Calibration is not possible.
+If the light exceeds the maximum brightness (121557 Lux) even a reduced Calibration is not possible.  
 The sensor is reset to the last calibration values and you get the result ```CAL_TO_BRIGHT = 2```.  
 
-The calibration routine start several measurements and waits until the result changed. Then the conversion time is stopped. Therefor this routine needs a minimal amount of light.
+The calibration routine start several measurements and waits until the result changed. Then the conversion time is stopped. Therefor this routine needs a minimal amount of light.  
 If the brightness below 0.9 Lux no calibration is possible and you get the result ```CAL_TOO_DARK = 3```.  
 
 On communication error you will get the result '''CAL_COMMUNICATION_ERROR = 4'''.  
+
 If you only want a valid calibration you can simply ask:
 ```C++
 if (calibrateTiming()<2) Serial.println("Calibration OK");
 ```
 ## ***Even if a calibration is not succsessful the sensor will do it's work propperly !*** ##  
-You just have to wait a little longer to get the result.
-
+You just have to wait up to 50% longer to get the result.
  
 -----
  
 ### Parameter ```byte highMTreg = MTregHigh```
 ### Parameter ```byte lowMTreg = MTregLow```
 
-For the BH1750 there a two available addresses: 0x23 and 0x5C.  
-To choose 0x23 you have to connect the address pin to ground.  
+This function measures for each ```Quality HIGH``` and ```Quality LOW``` the conversion time at highest and lowest *MTREG*.
+This times are used to calculate the timing parameter for all conditions.
+At default the highest and lowest possible senitivities e.g. *MTreg's* are used.
+You can adjust this sensitivities.  
+But be aware: The closer these two values are together, the less accurate the calibration will be.
+if you do not want to use the [autoranging](./adjustSettings) or measure all the time with the same sensitivity and quality, you may to alter the default values.
+What is the benefit to use other values:
+Stop the time at highest *MTreg* of 254, needs 422 to 633 milliseconds.
+so the entire calibration will last about 1.5 seconds.
+If you lower the *MTreg* to 100, a measurement only needs 174 to 261 milliseconds and a entire calibration needs only 0.7 seconds.  
