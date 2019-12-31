@@ -42,10 +42,10 @@ void loop()
 If your application reads the value at several places it might be useful to know if the last result was already read.  
 This can be done with [bool processed()](./processed).  
 
-If you want to know if the sensor is busy at the moment you may ask for getTime()](./getTime).
-If the time is zero (0) the sensor is still collecting data.
-If the time is higher then zero (0) then the sensor is idle and in low power mode.
-Before the first measurement the time is always zero (0).
+If you want to know if the sensor is busy at the moment you may ask for [getTime()](./getTime).  
+If the time is zero (0) the sensor is still collecting data.  
+If the time is higher then zero (0) then the sensor is idle and in low power mode.  
+Before the first measurement the time is always zero (0).  
 
 However, if you design your applications like above, there is no reason to use these functions.  
 
