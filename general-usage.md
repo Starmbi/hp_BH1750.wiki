@@ -38,6 +38,7 @@ void loop()
   // do a lot of other stuff here   
 }
 ```
+#### If you always use blocking reads or the non-blocking [hasValue](./hasValue) with ```forceSensor = true``` you don't need a calibration. 
 
 If your application reads the value at several places it might be useful to know if the last result was already read.  
 This can be done with [bool processed()](./processed).  
