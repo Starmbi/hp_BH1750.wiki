@@ -1,16 +1,16 @@
-# init  
-This function sets the address to this Sensor and resets the timing values according to the datasheet so the most pessimistic values.
-This will ensure that you always get valid results.
+# processed  
+returns if the last value was already read by the application.
 
 ```C++
-bool init(byte address);
-bool init(byte address, TwoWire *myWire);
+ bool processed();
 ```
 --------
 ### result ```boolean``` ###
-*true* if a device found at the address.
+*true* the value was already read by the application.
   
 -----
 
-### Parameter ```byte address```
-For the BH1750 there a two available addresses: 0x23 and 0x5C.  
+### Hint:
+This can be useful if your Application on several places in your code want to read the value,  
+or if you want to start an new measurement when the value was read.
+If you want to know if the sensor is busy at the moment you may ask for ```[getTime()](./)```
