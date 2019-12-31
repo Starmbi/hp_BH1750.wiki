@@ -19,5 +19,5 @@ To use this function, a measurement must be started before. [startMeasure()](./s
 With this function you can **not** initate a measurement.
 If you call this function before the measurement was finished, the function returns after the measurement is done.  
 For a non blocking read please use the function [hasValue()](./hasValue).  
-This function can be used several times also in conjunction with [getLux](./getLux()).  
+This function can be used several times also in conjunction with [getLux()](./getLux).  
 If you want to know if the value was read already you may ask for it with [bool processed()](./processed)
