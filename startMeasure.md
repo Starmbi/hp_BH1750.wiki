@@ -36,4 +36,4 @@ See also [setMTreg](./setMTreg).
 **When used in conjunction with [adjustSettings](./adjustSettings) the brackets must be empty!  
 Otherwise you would overwrite the internal adjusted settings.**
 
-if a measurement is already running, it is aborted.
+If a measurement is already running, it is aborted.
