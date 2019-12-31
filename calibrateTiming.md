@@ -41,7 +41,7 @@ If you only want a valid calibration you can simply ask:
 ```C++
 if (calibrateTiming()<2) Serial.println("Calibration OK");
 ```
-
+Even if a calibration is not succsessful the sensor will do it's work propperly !
 
 
  
