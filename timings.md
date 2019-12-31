@@ -8,11 +8,12 @@ struct Timing
 {
   byte lowMTreg;
   byte highMTreg;
-  unsigned int lowTimeHighRes;
-  unsigned int highTimeHighRes;
-  unsigned int lowTimeLowRes;
-  unsigned int highTimeLowRes;
+  unsigned int lowM_highQ;
+  unsigned int highM_highQ;
+  unsigned int lowM_lowQ;
+  unsigned int highM_lowQ;
 };
+
 ```
 --------
 ### result ```void``` ###
@@ -29,15 +30,14 @@ You can think of it as a matrix:
 
 | | lowMTreg(31) | highMTreg(254) |
 |-|--------|---|
-| lowTime | 11 | 89 |
-| highTime | 81 | 663 |
+| Quality LOW | 11 | 89 |
+| Quality HIGH | 81 | 663 |
 
 ```C++
-
-.lowMTreg = MTregLow;   
-.highMTreg = MTregHigh; 
-.lowTimeHighRes = 81;
-.highTimeHighRes = 663;
-.lowTimeLowRes = 11;
-.highTimeLowRes = 89;
+ .lowMTreg = MTregLow;   // 31
+ .highMTreg = MTregHigh; // 254
+ .lowM_highQ = 81;   
+ .highM_highQ = 663;
+ .lowM_lowQ = 11;
+ .highM_lowQ = 89;
 ```  
