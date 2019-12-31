@@ -1,13 +1,13 @@
 # init  
-This function..
+This function calculates the Lux value from raw data.
 
 ```C++
-bool init(byte address);
-bool init(byte address, TwoWire *myWire);
+ float calcLux(int raw);
+ float calcLux(int raw, Quality quality, int MTreg);
 ```
 --------
-### result ```boolean``` ###
-*true* if a device found at the address.
+### result ```float``` ###
+see also 
   
 -----
 
