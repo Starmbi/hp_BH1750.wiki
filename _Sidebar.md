@@ -20,15 +20,15 @@
 * [startMeasure](./startMeasure)
 --------------
 ## get result ####
-* [hasValue](./)
-* [getRaw](./)
-* [getLux](./)
-* [processed](./)
+* [hasValue](./hasValue)
+* [getRaw](./getRaw)
+* [getLux](./getLux)
+* [processed](./processed)
 ------------
 ## Calibration ####
-* [calibrateTiming](./)
-* [setTiming](./)
-* [getTimings](./)
+* [calibrateTiming](./calibrateTiming)
+* [setTiming](./setTiming)
+* [getTimings](./getTimin)
 * [setTimings](./)
 -------------
 ## Utilities ####
