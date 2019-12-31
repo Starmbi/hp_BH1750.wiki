@@ -1,6 +1,6 @@
 # Timing  
 *structure* that is used to store and manage the timing behaviour of the sensor.  
-This structure will be filled in[init](./init) with the recommended settings from the data sheet.  
+This structure will be filled in [init](./init) with the recommended settings from the data sheet.  
 The function [calibrateTiming](./calibrateTiming) will alter this settings to optimum settings for each Sensor.  
 
 ```C++
@@ -25,9 +25,9 @@ No access to *wire* is necessary.
 For the quality ```HIGH``` and ```LOW```, conversion times for 2 different *MTreg's*/sensitivities are measured.  
 This results in 4 values.  
 The 2 *MTreg's*/sensitivities are stored in ```lowMTreg``` and ```highMTreg```.  
-The corresponding conversion conversion times are stored int the four other datafields.  
+The corresponding conversion times are stored in the other four data fields.  
 
-In the function [init](./this values are initialized with the following data:
+In the function [init](./init) this values are initialized with the following data:
 ```C++
  .lowMTreg = MTregLow;   // default = 31
  .highMTreg = MTregHigh; // default = 254
@@ -46,15 +46,14 @@ You can think of it as a matrix:
 
 The values in this table are the suggested worst values from the datasheet.
 
-The best or typical values will look like this:
+The best or *"typical"* values will look like this:
 
 | | lowMTreg(31) | highMTreg(254) |
 |-|--------:|---:|
 | Quality LOW | 7.2 ms | 59 ms |
 | Quality HIGH | 54 ms | 442 ms |
-
-With this values for each *MTreg*
- the approbiate time can be interpolated with the formula:  
+----------  
+With this values for each *MTreg* the approbiate time can be interpolated with the formula:  
 '''''''(lowM+(higM-lowM)  
 Time=....................  *  (MTreg-lowMTreg)  
      (highMTreg-lowMTreg)  
