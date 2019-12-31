@@ -1,7 +1,7 @@
 # startMeasure  
 
 initiates a single Measurement.  
-Ff you come from other libraries here you will **not** find a continuos measurement mode!
+If you come from other libraries here you will **not** find a continuos measurement mode!
 In this mode you are not able to control the sensor in the way this library does.
 ```C++
  bool startMeasure();
