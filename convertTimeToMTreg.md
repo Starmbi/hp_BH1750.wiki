@@ -29,10 +29,21 @@ Quality ```HIGH```, ```HIGH2```, ```LOW```.
 Sometimes you want to measure a certain period of time in milliseconds.
 The weird timing concept of this sensor make it nearly impossible.
 With this uesful function you can convert a *MTreg* into a time in milliseconds.
-```c++
-BH1750.calibrateTimings(); //best placed into setup
-byte hundred=convertTimeToMtreg(100,HIGH);
-if (hundred>0) startMeasure(
+```C++
+  BH1750.calibrateTimings(); //best placed into setup
+  byte hundred = BH1750.convertTimeToMtreg(100,HIGH);
+  if (hundred>0) startMeasure(HIGH2, hundred);
+```
+If you have two sensors with a different timing behaviour and want them to measure the same time period:
+
+```C++
+b1.calibrateSettings();
+b2.calibrateSettings();
+int time_ms=100;
+b1.startMeasure(HIGH2, b1.convertTimeToMtreg(time_ms,HIGH));
+b2.startMeasure(HIGH2, b2.convertTimeToMtreg(time_ms,HIGH));
+```
+you can send the
 
 
 The smallest and largest time that can be achieved, is chip dependent.  
