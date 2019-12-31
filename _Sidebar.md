@@ -29,8 +29,7 @@
 ## Calibration ####
 * [calibrateTiming](./calibrateTiming)
 * [setTiming](./setTiming)
-* [getTimings](./getTimin)
-* [setTimings](./)
+* [getTiming](./getTiming)
 -------------
 ## Utilities ####
 * [calcLux](./)
