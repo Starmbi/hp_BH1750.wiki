@@ -1,4 +1,5 @@
 ## Important to know
+* [general usage](./general-usage) 
 * [working principle](./working-principle)  
 * [internal logic](./internal-logic)
 * [timing](./timing)
