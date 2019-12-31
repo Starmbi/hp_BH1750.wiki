@@ -1,15 +1,16 @@
-# init  
-This function..
+# getTiming  
+This function returns a *struct* with the timing parameters
 
 ```C++
-bool init(byte address);
-bool init(byte address, TwoWire *myWire);
+ Timing getTiming();
 ```
 --------
-### result ```boolean``` ###
-*true* if a device found at the address.
-  
------
+### result ``` [struct] Timing``` ###
+Please refer to [Timing](./timings) to get furhter information over this data type
 
-### Parameter ```byte address```
-...
+----------
+
+### Hint:
+
+you can retrieve this values, alter the values and writes it back with [setTiming](./setTiming). 
+ 
