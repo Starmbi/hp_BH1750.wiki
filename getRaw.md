@@ -15,9 +15,9 @@ float calcLux(int raw, Quality quality, int MTreg);
 -----
 
 ### Hints:
-To use this function, a measurement must be started before. [startMeasure](./startMeasure)  
+To use this function, a measurement must be started before. [startMeasure()](./startMeasure)  
 With this function you can **not** initate a measurement.
 If you call this function before the measurement was finished, the function returns after the measurement is done.  
 For a non blocking read please use the function [hasValue()](./hasValue).  
-This function can be used several times also in conjunction with [getLux](./getLux).  
-If you want to know if the value was read already you may ask for it with [bool processed](./processed)
+This function can be used several times also in conjunction with [getLux](./getLux()).  
+If you want to know if the value was read already you may ask for it with [bool processed()](./processed)
