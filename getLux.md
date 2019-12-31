@@ -6,7 +6,7 @@ float getLux();
 --------
 ### result ```float``` ###
 The brightness as value calculated as Lux.  
-Depending at the settings from [Quality](./setQuality) and [MTreg] (./setMtreg) you can get values between 0.11 Lux and 121.557 Lux. With some [hacks](./ you even can extend the range to more than 700.000 Lux!
+Depending at the settings from [Quality](./setQuality) and [MTreg](./setMtreg) you can get values between 0.11 Lux and 121.557 Lux. With [two](./adjust-MTreg) [hacks](./timing-at-saturation) you even can extend the range to more than 700.000 Lux!
 
 If you only need the relative brightness without changing the quality or MTreg, this is a handy value.
 You can calculate the Lux from this value with
