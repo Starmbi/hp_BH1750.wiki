@@ -29,8 +29,8 @@ Quality ```HIGH```, ```HIGH2```, ```LOW```.
 
 The smallest and largest time that can be achieved, is chip dependent.  
 
-The typical range for Quality ```LOW``` is between 7ms -59 ms.  
-For Quality ```HIGH```and ```HIG2``` it is between 54 and 442.  
+The *"typical"* range for Quality ```LOW``` is between 7ms and 59 ms.  
+For Quality ```HIGH```and ```HIG2``` it is between 54ms and 442 ms.  
 
 But this depends on the particular sensor.  
 So if you want a value that is outside of this ranges the function will return zero (0).
