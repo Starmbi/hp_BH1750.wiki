@@ -1,15 +1,15 @@
-# init  
-This function..
+# setTiming  
+This function sets timing parameters to to allow faster data rates.
 
 ```C++
-bool init(byte address);
-bool init(byte address, TwoWire *myWire);
+ void setTiming(Timing timing);
 ```
 --------
 ### result ```boolean``` ###
-*true* if a device found at the address.
+*void* no access to *wire* is necessary.
   
 -----
 
-### Parameter ```byte address```
-...
+### Parameter ```Timing timing```
+a struct, consisting of two *MTreg's and the timing in milliseconds for Quality ```LOW``` and ```HIGH```. 
+refer to [Timing](./Timing) for further details.
