@@ -1,5 +1,10 @@
 # calibrateTiming  
-#### If you always use blocking reads or the non-blocking [hasValue](./hasValue) with ```forceSensor = true``` you don't need a calibration!
+Some improtant points:  
+* #### Caused by the hardware every BH1750 has different timings.
+* #### This timings depending on the particular chip and will **never** change.  
+* #### Even if a calibration is not succsessful the sensor will do it's work propperly !  
+* #### If you always use blocking reads or the non-blocking function [hasValue](./hasValue) with ```forceSensor = true``` you don't need a calibration!
+
 As each BH1750 have a different timing behaviour is it advisable to to determine the time response and use this for future measurements.  
 This is done by this function. After calibration you can use any combination of [Quality](./setQuality) and [*MTreg*](./setMtreg) with fastest response.  
 The sensor will work up to 50% faster.  
@@ -45,7 +50,7 @@ If you only want a valid calibration you can simply ask:
 ```C++
 if (calibrateTiming()<2) Serial.println("Calibration OK");
 ```
-## ***Even if a calibration is not succsessful the sensor will do it's work propperly !*** ##  
+### ***Even if a calibration is not succsessful the sensor will do it's work propperly !*** ###  
 You just have to wait up to 50% longer to get the result.
  
 -----
@@ -62,4 +67,14 @@ if you do not want to use the [autoranging](./adjustSettings) or measure all the
 What is the benefit to use other values:
 Stop the time at highest *MTreg* of 254, needs 422 to 633 milliseconds.
 so the entire calibration will last about 1.5 seconds.
-If you lower the *MTreg* to 100, a measurement only needs 174 to 261 milliseconds and a entire calibration needs only 0.7 seconds.  
+If you lower the *MTreg* to 100, a measurement only needs 174 to 261 milliseconds and a entire calibration needs only 0.7 seconds.
+ 
+-------
+
+###Hints:
+
+If time is a critical point you may consider to store the calibration values (for example in eeprom) or set it manually in the setup. 
+To manipulate the timing, this library offers two functions to work with:
+With [getTiming](./getTiming) you obtain the data from each sensor.
+You can view it, store it, manipulate it (be carefull!)
+After that you can set the data back to the sensor with [setTiming](./setTiming)
