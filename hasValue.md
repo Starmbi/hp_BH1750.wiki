@@ -6,11 +6,11 @@ a non-blocking function to ask for a new value.
 ```
 --------
 ### result ```boolean``` ###
-*true* if a new value is measured.
+**true** if a new value is measured.
   
 -----
 
-### Parameter ```bool forceSensor = false```
+### Parameter ```bool forceSensor = false```  
 If **true** a physically read to the sensor is executed.
 If false (default) the function returns immediately if the calculated conversion time is not reached.
 After the calculated conversion time has expired always a true read is done until timeout is reached.
