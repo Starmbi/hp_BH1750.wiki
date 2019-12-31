@@ -1,14 +1,49 @@
 A measurement is done by first
 * start the measurement
 * read the result
+
 a blocking example:
+```C++
+#include <hp_BH1750.h>              //include the library
+hp_BH1750 sensor;                   //define the sensor
+void setup()
+{
+  sensor.init(toGround);            // set address and init sensor
+  sensor.calibrateTiming();         // calibrate the timings, about 855ms with a bad chip
+ }
+void loop()
+{
+   sensor.startMeasure();          // start measurement with default settings
+   float lux = sensor.readLux();   // read the result  
+}
+```
+a non blocking example:
+```C++
+#include <hp_BH1750.h>              //include the library
+hp_BH1750 sensor;                   //define the sensor
+void setup()
+{
+  sensor.init(toGround);            // set address and init sensor
+  sensor.calibrateTiming();         // calibrate the timings, about 855ms with a bad chip
+  sensor.startMeasure();            // start measurement first time in setup
+}
+void loop()
+{
+  if (sensor.hasValue()) {          // most important function of this library!
+    float lux = sensor.readLux();   // read the result
+    sensor.startMeasure();          // only start the next measurement after getting the result 
+    //do time consuming calculations here AFTER a new measurement was started.    
+  }
+  // do a lot of other stuff here   
+}
+```
 
+If your application reads the value at several place it might be usefull to know if the last result was already read.  
+This can be done with [bool processed()](./processed).  
 
-
-This can be useful if your Application on several places in your code want to read the value,
-or if you want to start an new measurement when the value was read.
 If you want to know if the sensor is busy at the moment you may ask for getTime()](./getTime).
 If the time is zero (0) the sensor is still collecting data.
 If the time is higher then zero (0) then the sensor is idle and in low power mode.
+Before the first measurement the time is always zero (0).
 
-However, in a well written program you will not need any of these functions.
+However, if you design your applications like above, there is no reason to use these functions.
