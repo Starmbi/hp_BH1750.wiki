@@ -6,7 +6,7 @@ This function returns a *struct* with the timing parameters
 ```
 --------
 ### result ``` [struct] Timing``` ###
-Please refer to [Timing](./timings) to get furhter information over this data type
+Please refer to [Timing](./timings) to get further information to this data type
 
 ----------
 
