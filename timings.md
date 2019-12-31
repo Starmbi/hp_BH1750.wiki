@@ -26,6 +26,17 @@ For the quality ```HIGH``` and ```LOW```, conversion times for 2 different *MTre
 This results in 4 values.  
 The 2 *MTreg's*/sensitivities are stored in ```lowMTreg``` and ```highMTreg```.  
 The corresponding conversion conversion times are stored int the four other datafields.  
+
+In the function [init](./this values are initialized with the following data:
+```C++
+ .lowMTreg = MTregLow;   // default = 31
+ .highMTreg = MTregHigh; // default = 254
+ .lowM_highQ = 81;   
+ .highM_highQ = 663;
+ .lowM_lowQ = 11;
+ .highM_lowQ = 89;
+```  
+
 You can think of it as a matrix:  
 
 | | lowMTreg(31) | highMTreg(254) |
@@ -50,11 +61,3 @@ Time=....................  *  (MTreg-lowMTreg)
 ```C++
 return (int)0.5 + _timing.lowM_lowQ + ((_timing.highM_lowQ - _timing.lowM_lowQ) / (float)(_timing.highMTreg - _timing.lowMTreg)) * (MTreg - _timing.lowMTreg);
 ```
-```C++
- .lowMTreg = MTregLow;   // 31
- .highMTreg = MTregHigh; // 254
- .lowM_highQ = 81;   
- .highM_highQ = 663;
- .lowM_lowQ = 11;
- .highM_lowQ = 89;
-```  
