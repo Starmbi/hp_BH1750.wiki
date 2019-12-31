@@ -30,12 +30,22 @@ You can think of it as a matrix:
 
 | | lowMTreg(31) | highMTreg(254) |
 |-|--------:|---:|
-| Quality LOW | 11 | 89 |
-| Quality HIGH | 81 | 663 |
+| Quality LOW | 11 ms | 89 ms |
+| Quality HIGH | 81 ms | 663 ms |
 
-With this values for each *MTreg* the approbiate time can be interpolated with the formula:  
-Time=(lowM+(higM-lowM)  
-            ---           *  (MTreg-lowMTreg)  
+The values in this table are the suggested worst values from the datasheet.
+
+The best or typical values will look like this:
+
+| | lowMTreg(31) | highMTreg(254) |
+|-|--------:|---:|
+| Quality LOW | 7.2 ms | 59 ms |
+| Quality HIGH | 54 ms | 442 ms |
+
+With this values for each *MTreg*
+ the approbiate time can be interpolated with the formula:  
+'''''''(lowM+(higM-lowM)  
+Time=....................  *  (MTreg-lowMTreg)  
      (highMTreg-lowMTreg)  
 ```C++
 return (int)0.5 + _timing.lowM_lowQ + ((_timing.highM_lowQ - _timing.lowM_lowQ) / (float)(_timing.highMTreg - _timing.lowMTreg)) * (MTreg - _timing.lowMTreg);
