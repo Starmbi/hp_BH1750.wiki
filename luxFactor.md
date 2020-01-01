@@ -7,6 +7,10 @@ float luxFactor;
 ### result ```float``` ###
 public value that can set to any value in the range of float.  
 
-This is the conversion faktor to Lux. This value can vary between 0.96 and 1.44.  
+This is the conversion faktor to Lux. This value is chip depended and can vary between 0.96 and 1.44.  
 The default value is **1.2**.  
 If you calculate the deviation for 100 lux (at luxFactor = 1.2) you will get a range between 83 Lux and 125 Lux.  
+The formula used by this library to calculate lus is:  
+```Lux = raw value / luxFactor * Faktor * 69 / MTreg```.  
+
+So, if you ***increase*** the luxFactor you will ***decrease*** the Lux value
