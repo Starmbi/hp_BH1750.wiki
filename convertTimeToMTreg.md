@@ -8,9 +8,10 @@ From a needed conversion time in milliseconds a matching *MTreg* is calculated.
 --------
 ### result ```byte``` ###
 A matching *MTreg* for a given time.  
-If the calculated *MTreg* is lower than ```MTregLow``` (default = 31), the function returns zero (0).  
 If the calculated *MTreg* is higher than ```MTregHigh``` = 254 function returns 255 (0xFF).  
-  
+The calculated *MTreg* can be lower than the MTregLow.
+At default MTregLow is 31. If you use a lower value than allowed this value will be adjusted to ```MTregLow```.
+See example 2 below   .
 -----
 
 ### Parameter ```int time```
@@ -35,7 +36,7 @@ With this useful function you can convert a *MTreg* into a time in milliseconds.
   if (hundred>= MtregLow && hundred <= MTregHigh) startMeasure(HIGH2, hundred);
 ```
 If you have two sensors with a different timing behaviour and want them to measure the same time period:
-
+#Example 2:
 ```C++
 b1.calibrateSettings();
 b2.calibrateSettings();
