@@ -25,7 +25,7 @@ If you calibrated your sensor, the timings should be fine.
 Some things can influence the timing. Have a look [here](./timing).  
 With this function you can do a fine tuning to the timings.
 
-If you need always the fastest response, you should lower this value to -1 -2 ms.
+If you need always the fastest response, you should lower this value to -1 or -2 ms.
   
 if you do not want to minimize calls to the sensor over *wire* you may add a offset of +1 or +2 ms.  
 However in the most cases you can leave the value to the default of zero (0) as the average time saving is about 0.5 ms.  
