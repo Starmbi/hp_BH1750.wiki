@@ -43,10 +43,10 @@
 * [getReads](./getReads)
 * [getTime](./getTime)
 * [getMTregTime](./getMTregTime) 
-* [**s**aturated](./saturated)
+* [saturated](./saturated)
 ## Constants and datatstructures ####
 * [luxFactor](./luxfactor)
-* [**S**aturated](./saturated)
+* [Saturated](./Saturated)
 * [Quality](./quality)
 * [CalResult](./calResult)
 * [Timing](./timings)
