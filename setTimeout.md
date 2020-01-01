@@ -1,7 +1,7 @@
 ## setTimeout
 ---------
 Sets a timeout to wait if no valid value at the estimated time measured.  
-This only happens if the raw data result is zero (below 0.11 Lux at Quality HIGH2 and *MTreg*254).  
+This only happens if the raw data result is zero (below 0.11 Lux at Quality BH1750_HIGH2 and *MTreg*254).  
 Set a new timeout will directly affect the current running measurement!  
 The timeout is not affected by [setTimeOffset](./setTimeOffset).  
 
