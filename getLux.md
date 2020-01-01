@@ -19,7 +19,7 @@ If you want to know if the value was already read, you may ask for it with [bool
 
 The formula to calculate Lux from the raw value: ```Lux = raw value / luxFactor * Faktor * 69 / MTreg```.  
 
-The faktor is 1 for ***Quality*** **HIGH** and **LOW** and 0.5 for ***Quality*** **HIGH2**.  
+The faktor is 1 for ***Quality*** ```BH1750_HIGH``` and ```BH1750_LOW``` and 0.5 for ***Quality*** ```BH1750_HIGH2```.  
 In the formula above you will notice the term ```luxFactor```. 
 You can adjust this value to calibrate the sensor. 
 Please refer to [luxFactor](./luxFactor) for more information.  
