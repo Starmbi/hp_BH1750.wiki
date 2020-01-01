@@ -1,16 +1,17 @@
-# init  
-This function sets the address to this Sensor and resets the timing values according to the datasheet so the most pessimistic values.
-This will ensure that you always get valid results.
+# Saturated  
+A constant to make it easier to determine if the sensor is saturated.
 
 ```C++
-bool init(byte address);
-bool init(byte address, TwoWire *myWire);
+static const unsigned int Saturated = 65535;
 ```
 --------
-### result ```boolean``` ###
-*true* if a device found at the address.
+### result ```unsigned int``` ###
+Is 2^16-1.
   
 -----
 
-### Parameter ```byte address```
-For the BH1750 there a two available addresses: 0x23 and 0x5C.  
+### Hint:
+You need the raw value for a comparison.
+You can get it with the function [getRaw()](./getRaw).
+
+A more convenient way is described [here](./saturated).
