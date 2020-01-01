@@ -46,32 +46,31 @@ So the % would be 1/65535*100= 0.00015%
 The same applies to the highest Value. Here the percent will be 100%  
 
 ---
-Example:
-From a measurement we got 27306.6 Lux.
-The MTreg was 69 and the Quality was BH1750_HIGH.
-with ```getRaw()``` we get the raw value of 32768.
-As the whole range of raw data is from 0 to 65535, 32768 is perfectly in the middle (50%) of our range.
-To enhance the resolution we want that next raw value is 90% of the range.
-For this we have to adjust *MTreg* and *Quality*:
-We measured 
+### Example:
+From a measurement we got 27306.6 Lux.  
+The *MTreg* was 69 and the Quality was BH1750_HIGH.  
+With the function ```getRaw()``` we get the raw value of 32768.  
+As the whole range of raw data is from 0 to 65535, 32768 is perfectly in the middle (50%) of our range.  
+To enhance the resolution we want that next raw value is 90% of the range.  
+For this we have to adjust *MTreg* and *Quality*:  
 ```C++
 unsigned int raw = 32768;
 byte mtreg = 69;
 Quality qual = BH1750_HIGH;
 
 BH1750.calcSettings(raw, qual, mtreg, 90);
-
 ```
-After calling the function ```calcSettings``` the  variable *mtreg* will contain 62 and the *Quality* changed from ```BH1750_HIGH``` to ```BH1750_HIGH2```.
-If we initiate a new measurement with the same brightness, we will of course get the same Lux.
-But the raw value will be 58881. And this is 90% of 65535.
+After calling the function ```calcSettings``` the  variable *mtreg* will contain 62 and the *Quality* changed from ```BH1750_HIGH``` to ```BH1750_HIGH2```.  
+If we initiate a new measurement with the samee brightness, we will of course get the same Lux.  
+But the raw value will be 58881. And this is 90% of 65535.  
 
 You're probably wondering why the MTreg dropped from 69 to 62? Normally it should be increasing.  
-The smart function has realized that we can measure with a higher quality.  
+The smart function has realized that we can measure with a higher quality.
+```BH1750_HIGH2``` instead of BH1750_HIGH```.    
 This doubles the sensitivity. Thereby the *MTreg* is halved.  
-With the same quality we would get an *MTreg* of 125.
+With the same quality we would get an *MTreg* of 125.  
 
-And what is the essence of this demonstration?
+#### And what is the essence of this demonstration?  
 
 With the first settings we only get a resolution of 0.83 Lux per digit.
 With the new settings we are 10% faster (lower *MTreg*) and we obtain a resolution of 0.46 Lux.
