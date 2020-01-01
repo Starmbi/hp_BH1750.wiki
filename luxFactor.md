@@ -1,4 +1,11 @@
-
+# luxFactor  
+with this factor you can calibrate the sensor with an other *true* Lux-meter.
+```C++
+float luxFactor;
+```
+--------
+### result ```float``` ###
+public value that can set to any value in the range of float.  
 
 This is the conversion faktor to Lux. This value can vary between 0.96 and 1.44.  
 The default value is **1.2**.  
