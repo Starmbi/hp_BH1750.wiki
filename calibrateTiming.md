@@ -44,7 +44,7 @@ The sensor is reset to the last calibration values and you get the result ```CAL
 The calibration routine start several measurements and waits until the result changed. Then the conversion time is stopped. Therefor this routine needs a minimal amount of light.  
 If the brightness below 0.9 Lux no calibration is possible and you get the result ```CAL_TOO_DARK = 3```.  
 
-On communication error you will get the result '''CAL_COMMUNICATION_ERROR = 4'''.  
+On communication error you will get the result ```CAL_COMMUNICATION_ERROR = 4```.  
 
 If you only want a valid calibration you can simply ask:
 ```C++
@@ -59,22 +59,23 @@ You just have to wait up to 50% longer to get the result.
 ### Parameter ```byte lowMTreg = MTregLow```
 
 This function measures for each ```Quality HIGH``` and ```Quality LOW``` the conversion time at highest and lowest *MTREG*.
-This times are used to calculate the timing parameter for all conditions.
-At default the highest and lowest possible senitivities e.g. *MTreg's* are used.
+This times are used to calculate the timing parameter for all conditions.  
+At default the highest and lowest possible senitivities e.g. *MTreg's* are used.  
 You can adjust this sensitivities.  
-But be aware: The closer these two values are together, the less accurate the calibration will be.
-if you do not want to use the [autoranging](./adjustSettings) or measure all the time with the same sensitivity and quality, you may to alter the default values.
-What is the benefit to use other values:
+But be aware: The closer these two values are together, the less accurate the calibration will be.  
+If you do not want to use the [autoranging](./adjustSettings) or measure all the time with the same sensitivity and quality, you may to alter the default values.  
+
+What is the benefit to use other values?  
 Stop the time at highest *MTreg* of 254, needs 422 to 633 milliseconds.
-so the entire calibration will last about 1.5 seconds.
+So the entire calibration will last about 1.5 seconds.
 If you lower the *MTreg* to 100, a measurement only needs 174 to 261 milliseconds and a entire calibration needs only 0.7 seconds.
  
 -------
 
-###Hints:
+### Hints:
 
-If time is a critical point you may consider to store the calibration values (for example in eeprom) or set it manually in the setup. 
-To manipulate the timing, this library offers two functions to work with:
-With [getTiming](./getTiming) you obtain the data from each sensor.
-You can view it, store it, manipulate it (be carefull!)
-After that you can set the data back to the sensor with [setTiming](./setTiming)
+If time is a critical point you may consider to store the calibration values (for example in eeprom) or set it manually in the setup.  
+To manipulate the timing, this library offers two functions to work with:  
+With [getTiming](./getTiming) you obtain the data from each sensor.  
+You can view it, store it, manipulate it (be careful!)  
+After that you can set the data back to the sensor with [setTiming](./setTiming)  
