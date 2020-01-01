@@ -1,15 +1,8 @@
-# init  
-This function..
+# Quality getQuality  
+returns the current uses Quality.
 
 ```C++
-bool init(byte address);
-bool init(byte address, TwoWire *myWire);
-```
---------
-### result ```boolean``` ###
-*true* if a device found at the address.
-  
------
+Quality getQuality();
 
-### Parameter ```byte address```
-...
+```
+
