@@ -117,12 +117,12 @@ Here a table for comparison of the range and precision of different MTreg's and 
 
 | Quality | MTreg | resolution lux | highest lux | time |
 |---------|------:|-------------:|-----------:|-------:|
-| LOW   | 31 | 7.4 | 121557 | 7 |
-| LOW   | 254 | 0.9 | 14836 | 59 |
-| HIGH  | 31 | 1.85 | 121557 | 54 |
-| HIGH | 254 | 0.23 | 14836 | 442 |
-| HIGH2 | 31 | 0.93 | 60778 | 54 |
-| HIGH2 | 254 | 0.11 | 7418 | 442|
+| BH1750_LOW   | 31 | 7.4 | 121557 | 7 |
+| BH1750_LOW   | 254 | 0.9 | 14836 | 59 |
+| BH1750_HIGH  | 31 | 1.85 | 121557 | 54 |
+| BH1750_HIGH | 254 | 0.23 | 14836 | 442 |
+| BH1750_HIGH2 | 31 | 0.93 | 60778 | 54 |
+| BH1750_HIGH2 | 254 | 0.11 | 7418 | 442|
 
 Internally each lux value is calculated from a 16-bit value (two bytes). This covers a range from 0-65535 digits.   
 You can read it with ```sensor.getRaw()``` instead or additional to ```sensor.getLux()```.  
@@ -136,13 +136,13 @@ With the lowest *MTreg* of 31 you can reach **60778** Lux, but only have a resol
 If you need more then **60778** Lux you have to switch to from quality ```HIGH2```" to quality ```HIGH```.  
 This doubles your range to **121557** Lux, but also halves the resolution.
  
-Now let's explain the difference between quality ```LOW``` and ```HIGH```  
-As you can see: quality ```LOW``` and quality ```HIGH``` have the same range (highest lux).  
-But the conversion time of ```LOW``` is 7.5 times faster than ```HIGH``` (442 ms against 59ms at MTreg 254).  
-The drawback is the resolution: ```LOW``` x is 4 times less sensitive:  
+Now let's explain the difference between quality ```BH1750_LOW``` and ```BH1750_HIGH```  
+As you can see: quality ```BH1750_LOW``` and quality ```BH1750_HIGH``` have the same range (highest lux).  
+But the conversion time of ```BH1750_LOW``` is 7.5 times faster than ```BH1750_HIGH``` (442 ms against 59ms at MTreg 254).  
+The drawback is the resolution: ```BH1750_LOW``` x is 4 times less sensitive:  
  
-With quality ```HIGH``` you will read raw data like: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...  
-With quality ```LOW ``` you will read raw data like: 0, 0, 0, 0, 4, 4, 4, 4, 8, 8, ...  
+With quality ```BH1750_HIGH``` you will read raw data like: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...  
+With quality ```BH1750_LOW ``` you will read raw data like: 0, 0, 0, 0, 4, 4, 4, 4, 8, 8, ...  
  
 But 4 times less sensitivity against 7.5 times faster conversion time is a good deal!  
  
@@ -173,10 +173,10 @@ This range is passed to the function as parameter, in this example, ```90``` %.
 
 If the function detects, that the last result was overexposed it takes a short measurement (~10 ms) with the lowest quality and resolution and calculate from this value the new *Mtreg* and quality. This short measurement is blocking!  
 
-If there are longer periods between the measurements, the last value is not so meaningful for a new calculation, because the brightness may have changed. In this case it would be better to alway's take a short measurement before the high resolution measurement. You will loose about 10 ms but at low intensities you do not have to repeat a 500 ms measurement.  
+If there are longer periods between the measurements, the last value is not so meaningful for a new calculation, because the brightness may have changed. In this case it would be better to always take a short measurement before the high resolution measurement. You will loose about 10 ms but at low intensities you do not have to repeat a 500 ms measurement.  
 You can easily force this with a second parameter for the function:  
 ```sensor.adjustSettings(90,**TRUE**);``` Here the declaration of the function:  
 ```void adjustSettings(byte Percent = 50, bool forcePreShot=false);```  
 
-If you start the measurement in quality ```HIGH``` OR ```HIGH2``` this function will switch between this qualities if necessary.  
-If we start the measurement in quality ```LOW``` it will stay at this quality because it asumes that you want the highest speed.
+If you start the measurement in quality ```BH1750_HIGH``` OR ```BH1750_HIGH2``` this function will switch between this qualities if necessary.  
+If we start the measurement in quality ```BH1750_LOW``` it will stay at this quality because it asumes that you want the highest speed.
