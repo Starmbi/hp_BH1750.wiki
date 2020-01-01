@@ -20,3 +20,4 @@ The formula used by this library to calculate *Lux* is:
 ```Lux = raw value / luxFactor * Faktor * 69 / MTreg```.  
 
 So, if you ***increase*** the *luxFactor* you will ***decrease*** the *Lux value*.
+*Faktor* is **0.5** at *Quality* ```BH1750_HIGH2``` and **1** at Quality ```BH1750_HIGH``` and ```BH1750_LOW```.
