@@ -10,7 +10,7 @@
 * [powerOn](./powerOn)    
 * [powerOff](./powerOff)    
 -----------
-## settings  ####
+## settings ####
 * [adjustSettings](./adjustSettings)
 * [setQuality](./setQuality)
 * [setTimeout](./setTimeout)
