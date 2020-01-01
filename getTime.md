@@ -14,7 +14,7 @@ Time in milliseconds since a measurement was started.
 ### Hints:
 
 Unfortunately this sensor has no possibility to tell us the conversion time.  
-I you want this time you have to poll the sensor fast as possible to get a exact result. 
+I you need this time you have to poll the sensor as fast as possible to get a exact result. 
 This library tries to minimize the polls.  
 So only if a command for polling the sensor is executed this is used to count the time.  
 
