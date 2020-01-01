@@ -1,4 +1,4 @@
-# init  
+# calcLux  
 This function calculates the Lux value from raw data.
 
 ```C++
