@@ -10,8 +10,8 @@ From a needed conversion time in milliseconds a matching *MTreg* is calculated.
 ### result ```byte``` ###
 A matching *MTreg* for a given time.  
 If the calculated *MTreg* is higher than ```MTregHigh``` = 254 function returns 255 (0xFF).  
-The calculated *MTreg* can be lower than the MTregLow.
-At default MTregLow is 31. If you use a lower value than allowed this value will be adjusted to ```MTregLow```.
+The calculated *MTreg* can be lower than the MTregLow.  
+At default MTregLow is 31. If you use a lower value than allowed this value will be adjusted to ```MTregLow```.  
 See [example 2](#example-2) below.  
 
 -----
@@ -22,16 +22,16 @@ The sampling time in millisecond
 ---------
 
 ### Parameter ```Quality quality```
-The [Quality](./setQuality) for which the *MTreg* should be calculated.
+The [Quality](./setQuality) for which the *MTreg* should be calculated.  
 Qualities are ```BH1750_HIGH```, ```BH1750_HIGH2```, ```BH1750_LOW```.
 
 ----
 
 ### Hints:
 
-Sometimes you want to measure a certain period of time in milliseconds.
-The weird timing concept of this sensor make it nearly impossible.
-With this useful function you can convert a *MTreg* into a time in milliseconds.
+Sometimes you want to measure a certain period of time in milliseconds.  
+The weird timing concept of this sensor make it nearly impossible.  
+With this useful function you can convert a *MTreg* into a time in milliseconds.  
 ```C++
   BH1750.calibrateTimings(); //best placed into setup
   byte hundred = BH1750.convertTimeToMtreg(100,HIGH);
@@ -51,7 +51,7 @@ All values above 254 will be 254 and all values below ```MTregLow``` will be ```
 
 The smallest and largest time that can be achieved, is chip dependent.  
 
-The *"typical"* range for Quality ```LOW``` is between 7ms and 59 ms.  
-For Quality ```HIGH```and ```HIG2``` it is between 54ms and 442 ms.  
+The *"typical"* range for Quality ```BH1750_LOW``` is between 7ms and 59 ms.  
+For Quality ```BH1750_HIGH```and ```BH1750_HIGH2``` it is between 54ms and 442 ms.  
 
 But this depends on the particular sensor.  
