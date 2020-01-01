@@ -17,7 +17,8 @@ For a non blocking read please use the function [hasValue()](./hasValue).
 This function can be used several times also in conjunction with [getRaw()](./getRaw).  
 If you want to know if the value was already read, you may ask for it with [bool processed()](./processed).  
 
-The formula to calculate Lux from the raw value: ```Lux = raw value / luxFactor * Faktor * 69 / MTreg```.  
+The formula to calculate Lux from the raw value:  
+```Lux = raw value / luxFactor * Faktor * 69 / MTreg```.  
 
 The faktor is 1 for ***Quality*** ```BH1750_HIGH``` and ```BH1750_LOW``` and 0.5 for ***Quality*** ```BH1750_HIGH2```.  
 In the formula above you will notice the term ```luxFactor```. 
