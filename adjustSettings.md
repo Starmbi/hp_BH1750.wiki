@@ -68,4 +68,4 @@ void loop()
 Here we use a function ```saturated()``` with a lower-case "s" and ask the sensor if the last value is saturated.  
 Instead of printing a asterisk here we ignore the saturated value from printing.  
 
-See also [calcSettings](./calcSettings)
+See also [calcSettings](./calcSettings#Example:)
