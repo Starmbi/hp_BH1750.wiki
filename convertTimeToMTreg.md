@@ -49,6 +49,8 @@ b2.startMeasure(HIGH2, b2.convertTimeToMtreg(time_ms,BH1750_HIGH2));
 You do not need to worry if the calculated value is not within the allowed range, as function ```startMeasure```will adjust the value for you.  
 All values above 254 will be 254 and all values below ```MTregLow``` will be ```MTregLow```.  
 
+Please ensure to adjust the Quality to the value that you are used to calculate the new *MTreg*.  
+
 The smallest and largest time that can be achieved, is chip dependent.  
 
 The *"typical"* range for Quality ```BH1750_LOW``` is between 7ms and 59 ms.  
