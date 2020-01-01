@@ -1,5 +1,5 @@
 # Quality getQuality  
-returns the current uses Quality.
+returns the current used Quality.
 
 ```C++
 Quality getQuality();
