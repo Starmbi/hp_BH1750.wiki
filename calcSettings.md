@@ -68,9 +68,9 @@ But the raw value will be 58881. And this is 90% of 65535.
 
 You're probably wondering why the MTreg dropped from 69 to 62? Normally it should be increasing.  
 The smart function has realized that we can measure with a higher quality.
-```BH1750_HIGH2``` instead of BH1750_HIGH```.    
+```BH1750_HIGH2``` instead of ```BH1750_HIGH```.    
 This doubles the sensitivity. Thereby the *MTreg* is halved.  
-With the same quality we would get an *MTreg* of 125.  
+With the same initial quality we would get an *MTreg* of 125.  
 
 #### And what is the essence of this demonstration?  
 
