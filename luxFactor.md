@@ -7,7 +7,7 @@ float luxFactor;
 ```
 --------
 ### result ```float``` ###
-public value that can set to any value in the range of float.  
+public value that can be set to any value in the range of float.  
 
 ----
 
