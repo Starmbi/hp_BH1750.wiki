@@ -8,8 +8,8 @@ From a needed conversion time in milliseconds a matching *MTreg* is calculated.
 --------
 ### result ```byte``` ###
 A matching *MTreg* for a given time.  
-If the calculated *MTreg* is lower than ```MTregLow``` =31, the function returns zero (0).  
-If the calculated *MTreg* is higher than ```MTregHigh``` = 254 function returns z255 (0xFF).  
+If the calculated *MTreg* is lower than ```MTregLow``` (default = 31), the function returns zero (0).  
+If the calculated *MTreg* is higher than ```MTregHigh``` = 254 function returns 255 (0xFF).  
   
 -----
 
