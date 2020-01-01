@@ -1,12 +1,13 @@
-# calcSettings  
-calculate This function..
+# calcSettings
+  
+With this function you can new acquisition parameters from given acquisition parameters.  
 
 ```C++
  void calcSettings(unsigned int Value, Quality &qual, byte &MTreg, byte Prozent);
 ```
 --------
-### result ```boolean``` ###
-*true* if a device found at the address.
+### result ```void``` ###
+only math stuff. No access to the sensor is required.
   
 -----
 
