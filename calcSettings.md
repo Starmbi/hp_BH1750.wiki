@@ -1,9 +1,8 @@
-# init  
-This function..
+# calcSettings  
+calculate This function..
 
 ```C++
-bool init(byte address);
-bool init(byte address, TwoWire *myWire);
+ void calcSettings(unsigned int Value, Quality &qual, byte &MTreg, byte Prozent);
 ```
 --------
 ### result ```boolean``` ###
