@@ -46,11 +46,13 @@ If the brightness below 0.9 Lux no calibration is possible and you get the resul
 
 On communication error you will get the result ```CAL_COMMUNICATION_ERROR = 4```.  
 
+--------
+
 If you only want a valid calibration you can simply ask:
 ```C++
 if (calibrateTiming()<2) Serial.println("Calibration OK");
 ```
-### ***Even if a calibration is not succsessful the sensor will do it's work propperly !*** ###  
+### ***Even if a calibration is not successful the sensor will do its job properly.!*** ###  
 You just have to wait up to 50% longer to get the result.
  
 -----
