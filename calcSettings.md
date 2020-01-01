@@ -59,9 +59,11 @@ byte mtreg = 69;
 Quality qual = BH1750_HIGH;
 
 BH1750.calcSettings(raw, qual, mtreg, 90);
+
+BH1750.startMeasure(qual, mtreg);
 ```
 After calling the function ```calcSettings``` the  variable *mtreg* will contain 62 and the *Quality* changed from ```BH1750_HIGH``` to ```BH1750_HIGH2```.  
-If we initiate a new measurement with the samee brightness, we will of course get the same Lux.  
+If we initiate a new measurement with the same brightness, we will of course get the same Lux.  
 But the raw value will be 58881. And this is 90% of 65535.  
 
 You're probably wondering why the MTreg dropped from 69 to 62? Normally it should be increasing.  
