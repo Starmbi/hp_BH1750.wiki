@@ -45,6 +45,7 @@
 * [getMTregTime](./getMTregTime) 
 * [**s**aturated](./)
 ## Constants and datatstructures ####
+* [luxFactor](./luxfactor)
 * [**S**aturated](./saturated)
 * [Quality](./quality)
 * [CalResult](./calResult)
