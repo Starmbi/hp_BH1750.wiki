@@ -1,6 +1,6 @@
 # convertTimeToMtreg
 ### ***For this function the sensor needs to be calibrated!***
-From a given time in milliseconds a matching *MTreg* is calculated.
+From a needed conversion time in milliseconds a matching *MTreg* is calculated.
 
 ```C++
  byte convertTimeToMTreg(unsigned int time, Quality quality);
