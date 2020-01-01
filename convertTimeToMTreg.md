@@ -32,7 +32,7 @@ With this useful function you can convert a *MTreg* into a time in milliseconds.
 ```C++
   BH1750.calibrateTimings(); //best placed into setup
   byte hundred = BH1750.convertTimeToMtreg(100,HIGH);
-  if (hundred>0) startMeasure(HIGH2, hundred);
+  if (hundred>= MtregLow && hundred <= MTregHigh) startMeasure(HIGH2, hundred);
 ```
 If you have two sensors with a different timing behaviour and want them to measure the same time period:
 
