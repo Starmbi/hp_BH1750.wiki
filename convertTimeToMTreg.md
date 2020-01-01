@@ -8,8 +8,8 @@ From a given time in milliseconds a matching *MTreg* is calculated.
 --------
 ### result ```byte``` ###
 A matching *MTreg* for a given time.  
-If no appropiate value was found the function returns zero (0)!
-
+If the calculated *MTreg* is lower than ```MTregLow``` =31, the function returns zero (0).  
+If the calculated *MTreg* is higher than ```MTregHigh``` = 254 function returns z255 (0xFF).  
   
 -----
 
@@ -28,7 +28,7 @@ Quality ```HIGH```, ```HIGH2```, ```LOW```.
 
 Sometimes you want to measure a certain period of time in milliseconds.
 The weird timing concept of this sensor make it nearly impossible.
-With this uesful function you can convert a *MTreg* into a time in milliseconds.
+With this useful function you can convert a *MTreg* into a time in milliseconds.
 ```C++
   BH1750.calibrateTimings(); //best placed into setup
   byte hundred = BH1750.convertTimeToMtreg(100,HIGH);
@@ -43,8 +43,8 @@ int time_ms=100;
 b1.startMeasure(HIGH2, b1.convertTimeToMtreg(time_ms,HIGH));
 b2.startMeasure(HIGH2, b2.convertTimeToMtreg(time_ms,HIGH));
 ```
-you can send the
-
+You do not need to worry if the calculated value is not within the allowed range, as function ```startMeasure```will adjust the value for you.  
+All values above 254 will be 254 and all values below ```MTregLow``` will be ```MTregLow```.  
 
 The smallest and largest time that can be achieved, is chip dependent.  
 
@@ -52,6 +52,3 @@ The *"typical"* range for Quality ```LOW``` is between 7ms and 59 ms.
 For Quality ```HIGH```and ```HIG2``` it is between 54ms and 442 ms.  
 
 But this depends on the particular sensor.  
-So if you want a value that is outside of this ranges the function will return zero (0).
-
-
