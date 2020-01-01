@@ -1,6 +1,6 @@
 ## adjustSettings  
-this Function is uesed to implement **auto ranging**.   
-based of the last measurement the settings for the next measurement are adjusted to achieve a specified resolution and full scale sensitivity (0.11 Lux to 121557 Lux) This corresponds to a resolution of about 20 bit!  
+this Function is used to implement **auto ranging**.   
+Based of the last measurement the settings for the next measurement are adjusted to achieve a specified resolution and full scale sensitivity (0.11 Lux to 121557 Lux) This corresponds to a resolution of about 20 bit!  
 
 This function also allows to start a short test measurement (~10 ms) and calculate the optimum parameter for a following high resolution measurement.  
 ```c++
@@ -66,3 +66,5 @@ void loop()
 ```
 Here we use a function ```saturated()``` with a lower-case "s" and ask the sensor if the last value is saturated.  
 Instead of printing a asterisk here we ignore the saturated value from printing.  
+
+See also [calcSettings](./calcSettings)
