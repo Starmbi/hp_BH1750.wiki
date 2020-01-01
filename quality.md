@@ -1,14 +1,17 @@
-# init  
-This function sets the address to this Sensor and resets the timing values according to the datasheet so the most pessimistic values.
-This will ensure that you always get valid results.
+# Quality
+This value influences the sensitivity.
 
 ```C++
-bool init(byte address);
-bool init(byte address, TwoWire *myWire);
+enum Quality
+{
+  BH1750_HIGH = 0x20,
+  BH1750_HIGH2 = 0x21,
+  BH1750_LOW = 0x23,
+};
 ```
 --------
-### result ```boolean``` ###
-*true* if a device found at the address.
+### result ```Quality``` ###
+This value is set with the functions [setQuality()](./setQuality) or [startMeasure()](./startMeasure).
   
 -----
 
