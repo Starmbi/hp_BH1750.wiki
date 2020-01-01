@@ -1,14 +1,14 @@
-# init  
-This function sets the address to this Sensor and resets the timing values according to the datasheet so the most pessimistic values.
-This will ensure that you always get valid results.
+# saturated  
+returns if the sensor is saturated.
 
 ```C++
-bool init(byte address);
-bool init(byte address, TwoWire *myWire);
+bool saturated();
 ```
 --------
 ### result ```boolean``` ###
-*true* if a device found at the address.
+*true* if the the brightness is higher than the sensor is capable.
+This depends on the settings of the sensor.
+if the settings of the sensor are even at the lowest sensitivity and the sensor is still saturated you may use a hack to get plausible values.
   
 -----
 
