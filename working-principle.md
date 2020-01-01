@@ -175,7 +175,8 @@ If the function detects, that the last result was overexposed it takes a short m
 
 If there are longer periods between the measurements, the last value is not so meaningful for a new calculation, because the brightness may have changed. In this case it would be better to always take a short measurement before the high resolution measurement. You will loose about 10 ms but at low intensities you do not have to repeat a 500 ms measurement.  
 You can easily force this with a second parameter for the function:  
-```sensor.adjustSettings(90,**TRUE**);``` Here the declaration of the function:  
+```sensor.adjustSettings(90,TRUE);```  
+Here the declaration of the function:  
 ```void adjustSettings(byte Percent = 50, bool forcePreShot=false);```  
 
 If you start the measurement in quality ```BH1750_HIGH``` OR ```BH1750_HIGH2``` this function will switch between this qualities if necessary.  
