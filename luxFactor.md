@@ -1,5 +1,7 @@
 # luxFactor  
-with this factor you can calibrate the sensor with an other *true* Lux-meter.
+With this factor you can calibrate the sensor with an professional luxmeter.
+It is also useful to calibrate 2 BH175 sensors with different sensitivities to the same sensitivity.
+
 ```C++
 float luxFactor;
 ```
