@@ -52,7 +52,7 @@ If you only want a valid calibration you can simply ask:
 ```C++
 if (calibrateTiming()<2) Serial.println("Calibration OK");
 ```
-### ***Even if a calibration is not successful the sensor will do its job properly.!*** ###  
+### ***Even if a calibration is not successful the sensor will do its job properly!*** ###  
 You just have to wait up to 50% longer to get the result.
  
 -----
@@ -62,7 +62,7 @@ You just have to wait up to 50% longer to get the result.
 
 This function measures for each ```Quality HIGH``` and ```Quality LOW``` the conversion time at highest and lowest *MTREG*.
 This times are used to calculate the timing parameter for all conditions.  
-At default the highest and lowest possible senitivities e.g. *MTreg's* are used.  
+At default the highest and lowest possible sensitivities e.g. *MTreg's* are used.  
 You can adjust this sensitivities.  
 But be aware: The closer these two values are together, the less accurate the calibration will be.  
 If you do not want to use the [autoranging](./adjustSettings) or measure all the time with the same sensitivity and quality, you may to alter the default values.  
@@ -76,7 +76,8 @@ If you lower the *MTreg* to 100, a measurement only needs 174 to 261 millisecond
 
 ### Hints:
 
-If time is a critical point you may consider to store the calibration values (for example in eeprom) or set it manually in the setup.  
+If time is a critical point you may consider to store the calibration values (for example in eprom) or set it manually in the setup.  
+
 To manipulate the timing, this library offers two functions to work with:  
 With [getTiming](./getTiming) you obtain the data from each sensor.  
 You can view it, store it, manipulate it (be careful!)  
