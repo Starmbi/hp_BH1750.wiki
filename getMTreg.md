@@ -9,7 +9,7 @@ byte getMTreg();
 ---------
 
 ### Result ```byte```
-a value between ```MTregLow``` default = 31 and ```MTregHigh```
+a value between ```MTregLow``` (default = 31) and ```MTregHigh``` (default = 254)
 
 --------
 
