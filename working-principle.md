@@ -171,9 +171,12 @@ This is a very powerfull function.
 It takes the last measurement and calculates the new *MTReg* and quality so that we are in the desired range.
 This range is passed to the function as parameter, in this example, ```90``` %.  
 
-If the function detects, that the last result was overexposed it takes a short measurement (~10 ms) with the lowest quality and resolution and calculate from this value the new *Mtreg* and quality. This short measurement is blocking!  
+If the function detects, that the last result was overexposed it takes a short measurement (~10 ms) with the lowest quality and resolution and calculate from this value the new *Mtreg* and quality.  
+This short measurement is blocking!  
 
-If there are longer periods between the measurements, the last value is not so meaningful for a new calculation, because the brightness may have changed. In this case it would be better to always take a short measurement before the high resolution measurement. You will loose about 10 ms but at low intensities you do not have to repeat a 500 ms measurement.  
+If there are longer periods between the measurements, the last value is not so meaningful for a new calculation, because the brightness may have changed.   
+In this case it would be better to always take a short measurement before the high resolution measurement.   
+You will loose about 10 ms but at low intensities you do not have to repeat a 500 ms measurement.  
 
 You can easily force this with a second parameter for the function:  
 ```sensor.adjustSettings(90,TRUE);```  
