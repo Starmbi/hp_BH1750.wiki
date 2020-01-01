@@ -45,7 +45,7 @@ So at ```BH1750_LOW``` you can only read values as multiples of 4, e.g. *3* or *
 
 As you can see in the table, Quality ```BH1750_HIGH2``` has only the half of the range of ```BH1750_HIGH``` or ```BH1750_LOW```.  
 But the resolution is twice as high.
-The datasheet recommends the use of '''BH1750_HIGH2''', but when the value is saturated, you have to switch to ```BH1750_HIGH```.
+The datasheet recommends the use of ```BH1750_HIGH2```, but when the value is saturated, you have to switch to ```BH1750_HIGH```.
 This Library offers a [Auto ranging](./adjustSettings) function, that con do the switching for you.
 
 ----
