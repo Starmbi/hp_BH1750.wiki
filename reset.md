@@ -9,7 +9,7 @@ This will done automatically, before starting a new measurement.
  bool reset();
 ```
 ## result ```bool```
-true if communication was succsessfull  
+true if communication was succsessfull.  
 
 
 
