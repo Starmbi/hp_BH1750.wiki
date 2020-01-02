@@ -1,5 +1,5 @@
 # Saturated  
-A constant to make it easier to determine if the sensor is saturated.
+A constant that makes it easier to determine if the sensor is saturated.
 
 ```C++
 static const unsigned int Saturated = 65535;
