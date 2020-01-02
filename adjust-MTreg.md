@@ -23,17 +23,17 @@ Also at low quality I measured valid values:
 
 [diagram]
 
-#### With MTreg 1 with low quality I was able to measure 1000 samples per second!  
+**With MTreg 1 with low quality I was able to measure 1000 samples per second!**  
 (ESP8266 with clock speed of *wire* at 400 kHz)  
 
-Each MTreg between 31 and 254 offers 65535 digits for raw data.  
-But is this also true for **MTregs** below of 31?  
-With my brightest torch, I saturated the sensor and measured the maximum raw data at different *MTreg*:  
+Each *MTreg* between 31 and 254 offers 65535 digits for raw data.  
+But is this also true for *MTreg's* below of 31?  
+With my brightest torch, I saturated the sensor and measured the maximum raw data at different *MTreg's*:  
 
 [diagram]
 
-At quality BH1750_HIGH2 below of MTreg **5** the maxium value of 65535 decreases!  
-At quality BH1750_LOW and BH1750_HIGH, below of MTreg **10** the maxium value of 65535 decreases.  
+At quality BH1750_HIGH2 below of *MTreg* **5** the maximum value of 65535 decreases!  
+At quality BH1750_LOW and BH1750_HIGH, below of *MTreg* **10** the maximum value of 65535 decreases.  
 
 If we calculate the Lux values from this raw data we will obtain this diagram:  
 
