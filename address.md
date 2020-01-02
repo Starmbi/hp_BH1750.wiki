@@ -1,16 +1,14 @@
-# init  
-This function sets the address to this Sensor and resets the timing values according to the datasheet so the most pessimistic values.
-This will ensure that you always get valid results.
+# address
+adjutable address to communicate with this sensor over *wire*.
 
 ```C++
-bool init(byte address);
-bool init(byte address, TwoWire *myWire);
+num Address
+{
+  toGround = 0x23,
+  toPower = 0x5C
+};
 ```
 --------
-### result ```boolean``` ###
-*true* if a device found at the address.
-  
------
+### Hint:
 
-### Parameter ```byte address```
 For the BH1750 there a two available addresses: 0x23 and 0x5C.  
