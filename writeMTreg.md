@@ -15,7 +15,7 @@ This command is send physically to the sensor.
 
 ### Parameter ```byte MTreg```
 
-This value is send immediately and stored in the sensor is used for all following measurements.  
+This value is send immediately and stored in the sensor It is used for all following measurements.  
 **A running measurement is neither interrupted nor influenced!**
 The Lux calculation of the current running measurement is always calculated correctly (unlike most other libraries).  
 This command is the only way to force a setting of this value to the sensor.  
