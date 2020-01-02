@@ -23,16 +23,13 @@ and here is the result:
 
 [diagram]
 
-At the first 6 samples the measuremnts with high sensitivity (green curve) delivers valid values.
-With increasing brightness the curve becomes a flat line because it is saturated!
-But we can ask for the conversion time (orange dots).
-With the measurement at low sensitivity we are still able to get valid results (thick blue curve).
+At the first 6 samples the measurements with high sensitivity (green curve) delivers valid values.  
+With increasing brightness the curve becomes a flat line because it is saturated!  
+But we can ask for the conversion time (orange dots).  
+At the first 6 samples we will get a stable conversion time of about 450 ms.  
+After this measurements are saturated the conversion time will decrease.
+
+But with the measurement at low sensitivity we are still able to get valid results (thick blue curve).
 And now have a look to the red curve!
 This curve is ***calculated*** from the saturated conversion times. (orange dots).
 ### It fits perfectly!
-
-
-
-
-
-
