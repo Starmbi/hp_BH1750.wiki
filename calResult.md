@@ -35,4 +35,4 @@ On communication error, you will get the result ```CAL_COMMUNICATION_ERROR = 4``
 
 ### Hint:
 
-You can ask for a proper calibration with ```if (calResult<2)```
+You can ask for a proper calibration with ```if (calResult < 2)```
