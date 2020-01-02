@@ -3,9 +3,9 @@ Some improtant points:
 * #### Caused by the hardware every BH1750 has different timings.
 * #### This timings depending on the particular chip and will **never** change.  
 * #### Even if a calibration is not succsessful the sensor will do it's work propperly !  
-* #### If you always use blocking reads or the non-blocking function [hasValue](./hasValue) with ```forceSensor = true``` you don't need a calibration!
+* #### If you always use blocking reads or the non-blocking function [hasValue](./hasValue) with ```forceSensor = true```, you don't need a calibration!
 
-As each BH1750 have a different timing behaviour is it advisable to to determine the time response and use this for future measurements.  
+As each BH1750 have a different timing behaviour, it is advisable to to determine the time response and use this for future measurements.  
 This is done by this function. After calibration you can use any combination of [Quality](./setQuality) and [*MTreg*](./setMtreg) with fastest response.  
 The sensor will work up to 50% faster.  
 
@@ -26,25 +26,25 @@ enum CalResult
   CAL_COMMUNICATION_ERROR = 4,
 };
 ```
-For a calibration we need appropriate lighting conditions.  
+For a calibration, we need appropriate lighting conditions.  
 
 For the best result, the maximum intensity should be below 14.836 Lux.  
 Then the calibration will use the highest sensitivity, a *MTreg* value of 254.  
 and the lowest sensitivity, a *MTreg* value of 31.  
 As result you will get ```CAL_OK = 0```.  
 
-If the light is brighter, then this function will reduce the high *MTreg* value until no saturation will occur.  
+If the light is brighter then this function will reduce the high *MTreg* value until no saturation will occur.  
 You will get a valid calibration but possibly with a reduced accuracy.  
 You can read the high sensitivity *MTreg* called ```highMTreg``` with [getTiming()](./getTiming).  
-To be warned you get the result ```CAL_MTREG_CHANGED = 1```.  
+To be warned, you will get the result ```CAL_MTREG_CHANGED = 1```.  
 
-If the light exceeds the maximum brightness (121557 Lux) even a reduced Calibration is not possible.  
+If the light exceeds the maximum brightness (121557 Lux) even a reduced calibration is not possible.  
 The sensor is reset to the last calibration values and you get the result ```CAL_TO_BRIGHT = 2```.  
 
-The calibration routine start several measurements and waits until the result changed. Then the conversion time is stopped. Therefor this routine needs a minimal amount of light.  
-If the brightness below 0.9 Lux no calibration is possible and you get the result ```CAL_TOO_DARK = 3```.  
+The calibration routine start several measurements and waits until the result changed. Then the conversion time is stopped. Therefore, this routine needs a minimal amount of light.  
+If the brightness below 0.9 Lux, no calibration is possible and you get the result ```CAL_TOO_DARK = 3```.  
 
-On communication error you will get the result ```CAL_COMMUNICATION_ERROR = 4```.  
+On communication error, you will get the result ```CAL_COMMUNICATION_ERROR = 4```.  
 
 --------
 
