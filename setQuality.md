@@ -7,7 +7,7 @@ void setQuality(Quality quality);
 --------
 
 ### result ```void``` ###
-Internal at ```startMeasure()``` the Quality must be send. So with this function no real call to the sensor is made.
+Internal, at ```startMeasure()``` the Quality must be send. So, with this function no real call to the sensor is made.
 
 ----
 
@@ -32,7 +32,7 @@ Here a table for comparison of the range and precision of different MTreg's and 
 | BH1750_HIGH2 | 31 | 0.93 | 60778 | 54 |
 | BH1750_HIGH2 | 254 | 0.11 | 7418 | 442|
 
-Internal each *Quality* can provide the brightness as a 16-bit value (0-65535)
+Internal, each *Quality* can provide the brightness as a 16-bit value (0-65535)
 
 First let's explain the difference between quality ```BH1750_LOW``` and ```BH1750_HIGH```  
 As you can see: quality ```BH1750_LOW``` and quality ```BH1750_HIGH``` have the same range (highest lux).  
@@ -46,7 +46,7 @@ So at ```BH1750_LOW``` you can only read values as multiples of 4, e.g. *3* or *
 As you can see in the table, Quality ```BH1750_HIGH2``` has only the half of the range of ```BH1750_HIGH``` or ```BH1750_LOW```.  
 But the resolution is twice as high.
 The datasheet recommends the use of ```BH1750_HIGH2```, but when the value is saturated, you have to switch to ```BH1750_HIGH```.
-This Library offers a [Auto ranging](./adjustSettings) function, that con do the switching for you.
+This Library offers a [Auto ranging](./adjustSettings) function that can do the switching for you.
 
 ----
 
@@ -54,6 +54,6 @@ This Library offers a [Auto ranging](./adjustSettings) function, that con do the
 
 There are several ways to set this value.  
 Every time the value will be stored and used for further measurements.  
-For example you can set the Quality at ```startMeasure(BH1750_HIGH2, MTregDefault)```.  
-The call ```startMeasure()``` with empty brackets will use the same settings set before. 
+For example, you can set the Quality at ```startMeasure(BH1750_HIGH2, MTregDefault)```.  
+The call ```startMeasure()``` with empty brackets will use the same settings set like before. 
 
