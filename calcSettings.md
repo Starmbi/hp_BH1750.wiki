@@ -21,15 +21,15 @@ You can get this value with [getRaw](./getRaw).
 
 ### Parameter ```Quality &qual```
 This is a reference value.
-Before calling the function you has to declare this variable.
-After execution of the function this variable will contain a an new value.
+Before calling the function, you has to declare this variable.
+After execution of the function that variable will contain an new value.
 Please refer to [setQuality](./setQuality).   
  
 -----
 ### Parameter ```byte &MTreg```
 This is a reference value.
-Before calling the function you has to declare this variable.
-After execution of the function this variable will contain a an new value.
+Before calling the function, you has to declare this variable.
+After execution of the function that variable will contain  an new value.
 Please refer to [setMTreg](./setMTreg).   
  
 -----
