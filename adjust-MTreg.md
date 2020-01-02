@@ -23,7 +23,7 @@ Also at low quality I measured valid values:
 
 [diagram]
 
-### With MTreg 1 with low quality I was able to measure 1000 samples per second!  
+#### With MTreg 1 with low quality I was able to measure 1000 samples per second!  
 (ESP8266 with clock speed of *wire* at 400 kHz)  
 
 Each MTreg between 31 and 254 offers 65535 digits for raw data.  
