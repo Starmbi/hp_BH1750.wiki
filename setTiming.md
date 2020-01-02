@@ -1,5 +1,5 @@
 # setTiming  
-This function sets timing parameters to to allow faster data rates.
+This function sets timing parameters, to to allow faster data rates.
 
 ```C++
  void setTiming(Timing timing);
