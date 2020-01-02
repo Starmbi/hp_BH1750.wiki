@@ -1,16 +1,21 @@
-# init  
-This function sets the address to this Sensor and resets the timing values according to the datasheet so the most pessimistic values.
-This will ensure that you always get valid results.
+# MTregLimit  
+
+specifies the Limits that can be used by this sensor.
 
 ```C++
-bool init(byte address);
-bool init(byte address, TwoWire *myWire);
+enum MTregLimit
+{
+  MTregLow = 31, 
+  MTregHigh = 254,
+  MTregDefault = 69
+};
 ```
---------
-### result ```boolean``` ###
-*true* if a device found at the address.
-  
 -----
 
-### Parameter ```byte address```
-For the BH1750 there a two available addresses: 0x23 and 0x5C.  
+### Hint:
+
+The datashet specifies 31 as minimum value.  
+But you can go even lower (depending on your specific chip).  
+MtregLow=5 works with my chip and enhances the range from 121.556,8 Lux to 753.652,5 Lux.  
+
+see also [setMTreg](./setMTreg) and [adjust MTreg](./ajust-MTreg).
