@@ -1,6 +1,6 @@
 # Timing  
 *structure* that is used to store and manage the timing behaviour of the sensor.  
-This structure will be filled in [init](./init) with the recommended settings from the data sheet.  
+This structure will be filled at [init](./init) with the recommended settings from the data sheet.  
 The function [calibrateTiming](./calibrateTiming) will alter this settings to optimum settings for each Sensor.  
 
 ```C++
@@ -53,7 +53,7 @@ The best or *"typical"* values will look like this:
 | Quality LOW | 7.2 ms | 59 ms |
 | Quality HIGH | 54 ms | 442 ms |
 ----------  
-With this values for each *MTreg* the approbiate time can be interpolated with the formula:  
+With this values for each *MTreg*, the appropiate time can be interpolated with the formula:  
 '''''''(lowM+(higM-lowM)  
 Time=....................  *  (MTreg-lowMTreg)  
      (highMTreg-lowMTreg)  
