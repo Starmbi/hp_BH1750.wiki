@@ -7,7 +7,7 @@ This function calculates the Lux value from raw data.
 ```
 --------
 ### result ```float``` ###
-See also [getLux](./getLux) for further information how Lux is calculated.
+See also [getLux](./getLux), for further information, on how Lux is calculated.
   
 -----
 
