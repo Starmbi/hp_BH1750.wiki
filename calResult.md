@@ -31,6 +31,8 @@ If the brightness below 0.9 Lux, no calibration is possible and you get the resu
 
 On communication error, you will get the result ```CAL_COMMUNICATION_ERROR = 4```.  
 
+See also [calibrateTiming](./calibrateTiming).
+
 --------
 
 ### Hint:
