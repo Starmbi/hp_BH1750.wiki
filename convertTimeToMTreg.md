@@ -1,6 +1,6 @@
 # convertTimeToMtreg
 ### ***For this function the sensor needs to be calibrated!***
-From a needed conversion time in milliseconds a matching *MTreg* is calculated.
+From a needed conversion time in milliseconds, a matching *MTreg* is calculated.
 
 ```C++
  byte convertTimeToMTreg(unsigned int time, Quality quality);
@@ -17,7 +17,7 @@ See [example 2](#example-2) below.
 -----
 
 ### Parameter ```int time```
-The sampling time in millisecond
+The sampling time in milliseconds
 
 ---------
 
@@ -49,7 +49,7 @@ b2.startMeasure(HIGH2, b2.convertTimeToMtreg(time_ms,BH1750_HIGH2));
 You do not need to worry if the calculated value is not within the allowed range, as function ```startMeasure```will adjust the value for you.  
 All values above 254 will be 254 and all values below ```MTregLow``` will be ```MTregLow```.  
 
-Please ensure to adjust the Quality to the value that you are used to calculate the new *MTreg*.  
+Please ensure, to start a measurement with the same quality, you obtained from the calculation.
 
 The smallest and largest time that can be achieved, is chip dependent.  
 
