@@ -1,20 +1,20 @@
 # luxFactor  
-With this factor you can calibrate the sensor with an professional luxmeter.  
-It is also useful to calibrate 2 BH175 sensors with different sensitivities to the same sensitivity.
+With this factor, you can calibrate the sensor with an professional luxmeter.  
+It is also useful, to calibrate 2 BH175 sensors with different sensitivities to the same sensitivity.
 
 ```C++
 float luxFactor;
 ```
 --------
 ### result ```float``` ###
-public value that can be set to any value in the range of float.  
+public value, that can be set to any value in the range of *float*.  
 
 ----
 
 ### Hints:
 This is the conversion faktor to Lux. This value is chip depended and can vary between 0.96 and 1.44.  
 The default value is **1.2**.  
-If you calculate the deviation for 100 lux (at luxFactor = 1.2) you will get a range between 83 Lux and 125 Lux.  
+If you calculate the deviation for 100 lux (at luxFactor = 1.2) you will get a range between 83 Lux and 125 Lux with the limits above.  
 
 The formula used by this library to calculate *Lux* is:  
 ```Lux = raw value / luxFactor * Faktor * 69 / MTreg```.  
