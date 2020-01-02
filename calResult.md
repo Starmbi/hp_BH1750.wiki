@@ -1,16 +1,38 @@
-# init  
-This function sets the address to this Sensor and resets the timing values according to the datasheet so the most pessimistic values.
-This will ensure that you always get valid results.
-
+# calResult  
+returns the status of the calibration
 ```C++
-bool init(byte address);
-bool init(byte address, TwoWire *myWire);
+enum CalResult
+{
+  CAL_OK = 0,
+  CAL_MTREG_CHANGED = 1,
+  CAL_TOO_BRIGHT = 2,
+  CAL_TOO_DARK = 3,
+  CAL_COMMUNICATION_ERROR = 4,
+};
 ```
---------
-### result ```boolean``` ###
-*true* if a device found at the address.
-  
------
 
-### Parameter ```byte address```
-For the BH1750 there a two available addresses: 0x23 and 0x5C.  
+For a calibration, we need appropriate lighting conditions.  
+
+For the best result, the maximum intensity should be below 14.836 Lux.  
+Then the calibration will use the highest sensitivity, a *MTreg* value of 254.  
+and the lowest sensitivity, a *MTreg* value of 31.  
+As result you will get ```CAL_OK = 0```.  
+
+If the light is brighter then this function will reduce the high *MTreg* value until no saturation will occur.  
+You will get a valid calibration but possibly with a reduced accuracy.  
+You can read the high sensitivity *MTreg* called ```highMTreg``` with [getTiming()](./getTiming).  
+To be warned, you will get the result ```CAL_MTREG_CHANGED = 1```.  
+
+If the light exceeds the maximum brightness (121557 Lux) even a reduced calibration is not possible.  
+The sensor is reset to the last calibration values and you get the result ```CAL_TO_BRIGHT = 2```.  
+
+The calibration routine start several measurements and waits until the result changed. Then the conversion time is stopped. Therefore, this routine needs a minimal amount of light.  
+If the brightness below 0.9 Lux, no calibration is possible and you get the result ```CAL_TOO_DARK = 3```.  
+
+On communication error, you will get the result ```CAL_COMMUNICATION_ERROR = 4```.  
+
+--------
+
+### Hint:
+
+You can ask for a proper calibration with ```if (calResult<2)```
