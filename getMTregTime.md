@@ -32,7 +32,7 @@ see [setQuality](./setQuality) for more details.
 -------
 
 ### Hints:
-to calculate the estimated conversion time the *Quality* and *MTreg* is needed.  
+to calculate the estimated conversion time, the *Quality* and *MTreg* is needed.  
 A call to  the function with with missing parameters will use the current values.  
 
 If you call the function without [calibrate](./calibrateTiming) the sensor before, you will get up to 50% longer times than the sensor needs.  
