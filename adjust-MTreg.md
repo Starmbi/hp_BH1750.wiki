@@ -14,7 +14,9 @@ Also if very short conversion times are important a low MTreg is needed.
 ### So I asked myself, what would happen if I set the *MTreg* below 31?  
 #### Here the result:
 
-[Diagram]
+
+![](/media/MTreg_sweep_high.png)
+
 
 Even at a _MTreg_ = **1**, I was able to measure reasonable values!  
 As you see, the raw data and the sampling time are proportional to the MTreg.  
