@@ -14,14 +14,14 @@ Also if very short conversion times are important a low MTreg is needed.
 ### So I asked myself, what would happen if I set the *MTreg* below 31?  
 #### Here the result:
 
-[[/media/time_vs_MTreg.png]]  
+[[/media/MTreg_sweep_high.png]]  
 
 Even at a _MTreg_ = **1**, I was able to measure reasonable values!  
 As you see, the raw data and the sampling time are proportional to the MTreg.  
 
 Also at low quality I measured valid values:  
 
-![](wiki/media/MTreg_sweep_low.png)
+[[/media/MTreg_sweep_low.png]]
 
 **With MTreg 1 with low quality I was able to measure 1000 samples per second!**  
 (ESP8266 with clock speed of *wire* at 400 kHz)  
