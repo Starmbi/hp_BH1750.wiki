@@ -1,8 +1,9 @@
 ## Important to know
-* [general usage](./general-usage) 
-* [working principle](./working-principle)  
-* [internal logic](./internal-logic)
-* [timing](./timing)
+* [Installation](./installation)
+* [General usage](./general-usage) 
+* [Working principle](./working-principle)  
+* [Internal logic](./internal-logic)
+* [Timing](./timing)
 
 ## Init und Power Management #### 
 * [init](./init) 
@@ -51,7 +52,7 @@
 * [CalResult](./calResult)
 * [Timing](./timings)
 * [MTregLimit](./MTregLimit)
-* [Address](./address)
+* [address](./address)
 ## Hacking the sensor ####
 * [adjust MTreg](./adjust-MTreg)
 * [timing at saturation](./timing-at-saturation)
