@@ -23,9 +23,9 @@ If the brightness increases, the sensor will be saturated at high sensitivity at
 But with the low sensitivity we can monitor the brightness but only with a lower resolution.  
 I started the application and moved a torch closer and closer to the sensor.  
 
-and here is the result:
+### And here is the result:
 
-[diagram]
+[[/media/hack_saturated.png]]
 
 At the first 6 samples the measurements with high sensitivity (green curve) delivers valid values.  
 With increasing brightness, the curve becomes a flat line because it is saturated!  
