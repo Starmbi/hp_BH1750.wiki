@@ -1,3 +1,10 @@
-Welcome to the WikiTest wiki!
+### Welcome to the Wiki pages of the ***hp_BH1750*** library!  
 
-![](https://user-images.githubusercontent.com/19496664/71556044-a4837a00-2a33-11ea-99d8-8119eb1c57a9.png)
+#### At the sidebar you will find:
+* all functions
+* constants & datatypes
+* tutorials
+* examples
+* tipps and tricks
+* hacking guides
+
