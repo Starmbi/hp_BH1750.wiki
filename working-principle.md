@@ -44,8 +44,7 @@ The data sheet describes, that the ***MTreg* value is proportional to the measur
 So, with this true conversion time we can calculate the conversion time for every *MTreg*! But is this true?  
 Here I made a few measurements with the trick above:  
 
-![alt text](/images/BH1750.png)
-<p align="center">
+![](/media/time_vs_MTreg.png)  
 
 At first glance, the formula seems to be right.  
 We see that for both qualities (High/Low) the conversion time is proportional to the *MTreg*.  
