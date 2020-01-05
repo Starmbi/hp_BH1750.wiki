@@ -30,14 +30,14 @@ Each *MTreg* between 31 and 254 offers 65535 digits for raw data.
 But is this also true for *MTreg's* below of 31?  
 With my brightest torch, I saturated the sensor and measured the maximum raw data at different *MTreg's*:  
 
-![](../media/raw_at_sat.png)
+[[/media/raw_at_sat.png]]
 
 At quality BH1750_HIGH2 below of *MTreg* **5** the maximum value of 65535 decreases!  
 At quality BH1750_LOW and BH1750_HIGH, below of *MTreg* **10** the maximum value of 65535 decreases.  
 
 If we calculate the Lux values from this raw data we will obtain this diagram:  
 
-![](../media/lux_at_sat.png)
+[[/media/lux_at_sat.png]]
 
 At Quality BH1750_HIGH2 the maximum value you can measure is 383479 LUX at MTreg 5.  
 At Quality BH1750_HIGH / BH1750_LOW the maximum value you can measure is 376826 LUX at MTreg 10.  
