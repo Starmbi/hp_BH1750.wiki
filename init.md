@@ -3,8 +3,7 @@ This function sets the address to this Sensor and resets the timing values accor
 This will ensure, that you always get valid results.
 
 ```C++
-bool init(byte address);
-bool init(byte address, TwoWire *myWire);
+bool init(byte address, TwoWire *myWire = &Wire);
 ```
 --------
 ### result ```boolean``` ###
