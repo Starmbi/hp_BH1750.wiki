@@ -2,11 +2,11 @@
 This function returns a *struct* with the timing parameters
 
 ```C++
- Timing getTiming();
+ BH1750Timing getTiming();
 ```
 --------
-### result ``` [struct] Timing``` ###
-Please refer to [Timing](./timings) to get further information to this data type
+### result ``` [struct] BH1750Timing``` ###
+Please refer to [BH1750Timing](./BH1750Timing) to get further information to this data type
 
 ----------
 

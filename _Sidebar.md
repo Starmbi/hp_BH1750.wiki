@@ -6,7 +6,7 @@
 * [Timing](./timing)
 
 ## Init und Power Management #### 
-* [init](./init) 
+* [begin](./begin) 
 * [reset](./reset)  
 * [powerOn](./powerOn)    
 * [powerOff](./powerOff)    
@@ -16,10 +16,10 @@
 * [setQuality](./setQuality)
 * [setTimeout](./setTimeout)
 * [setTimeOffset](./setTimeOffset)
-* [writeMTreg](./writeMTreg)
+* [writeMtreg](./writeMtreg)
 ----------
 ## start measurement ####
-* [startMeasure](./startMeasure)
+* [start](./start)
 --------------
 ## get result ####
 * [hasValue](./hasValue)
@@ -34,25 +34,25 @@
 -------------
 ## Utilities ####
 * [calcLux](./calcLux)
-* [convertTimeToMTreg](./convertTimetoMtreg)
+* [convertTimeToMtreg](./convertTimetoMtreg)
 * [calcSettings](./calcSettings)
 ------------
 ## Properties #### 
 * [getQuality](./getQuality)
 * [getTimeOffset](./getTimeOffset)
-* [getMTreg](./getMTreg)
+* [getMtreg](./getMtreg)
 * [getReads](./getReads)
 * [getTime](./getTime)
-* [getMTregTime](./getMTregTime) 
+* [getMtregTime](./getMtregTime) 
 * [saturated](./saturated)
 ## Constants and datatstructures ####
 * [luxFactor](./luxfactor)
-* [Saturated](./Saturated1)
-* [Quality](./quality)
-* [CalResult](./calResult)
-* [Timing](./timings)
-* [MTregLimit](./MTregLimit)
-* [address](./address)
+* [BH1750_SATURATED](./Saturated1)
+* [BH1750Quality](./BH1750Quality)
+* [BH1750CalResult](./BH1750CalResult)
+* [BH1750Timing](./BH1750Timing)
+* [BH1750MtregLimit](./BH1750MtregLimit)
+* [BH1750Address](./BH1750Address)
 ## Hacking the sensor ####
 * [adjust MTreg](./adjust-MTreg)
 * [timing at saturation](./timing-at-saturation)

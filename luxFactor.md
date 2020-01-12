@@ -17,8 +17,8 @@ The default value is **1.2**.
 If you calculate the deviation for 100 lux (at luxFactor = 1.2) you will get a range between 83 Lux and 125 Lux with the limits above.  
 
 The formula used by this library to calculate *Lux* is:  
-```Lux = raw value / luxFactor * Faktor * 69 / MTreg```.  
+```Lux = raw value / luxFactor * Faktor * 69 / mtreg```.  
 
 So, if you ***increase*** the *luxFactor* you will ***decrease*** the *Lux value*.  
 
-(*Faktor* is **0.5** at *Quality* ```BH1750_HIGH2``` and **1** at Quality ```BH1750_HIGH``` and ```BH1750_LOW```.
+(*Faktor* is **0.5** at *BH1750Quality* ```BH1750_QUALITY_HIGH2``` and **1** at BH1750Quality ```BH1750_QUALITY_HIGH``` and ```BH1750_QUALITY_LOW```.

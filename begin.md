@@ -1,9 +1,9 @@
-# init  
+# begin  
 This function sets the address to this Sensor and resets the timing values according to the datasheet to the most pessimistic values.
 This will ensure, that you always get valid results.
 
 ```C++
-bool init(byte address, TwoWire *myWire = &Wire);
+bool begin(byte address, TwoWire *myWire = &Wire);
 ```
 --------
 ### result ```boolean``` ###
@@ -18,16 +18,16 @@ For 0x5C, you have to connect the address pin to VCC.
 With the breakout boards ```GY-30``` and ```GY-302```, you can connect this pin to 5V or to 3.3V.  
 To make it easier, to choose the right address, the library provides a ***enum***:  
 ```c++ 
-enum Address
+enum BH1750Address
 {
   toGround = 0x23,
-  toPower = 0x5C
+  BH1750toVCC = 0x5C
 };
 ```
 So just call:
 ```C++
-bool avail = BH1750_1.init(toPower);
-bool avail = BH1750_2.init(toGround);  
+bool avail = BH1750_1.begin(BH1750toVCC);
+bool avail = BH1750_2.begin(BH1750toGround);  
 ```
 No check for correct address.
 
@@ -44,5 +44,5 @@ You may even switch this, while running your code.
 ---------
 ### Hints and infos:
 The timing parameters are not stored in the chip istself.
-So, if you do not get valid results, because on heavy manipulations to the timings, you can call ```init``` again, to reset the sensor or, more easy, just press the reset button on your MCU.
+So, if you do not get valid results, because on heavy manipulations to the timings, you can call ```begin``` again, to reset the sensor or, more easy, just press the reset button on your MCU.
 

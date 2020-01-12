@@ -8,12 +8,12 @@ a blocking example:
 hp_BH1750 sensor;                   //define the sensor
 void setup()
 {
-  sensor.init(toGround);            // set address and init sensor
+  sensor.begin(BH1750toGround);            // set address and init sensor
   sensor.calibrateTiming();         // calibrate the timings, about 855ms with a bad chip
  }
 void loop()
 {
-   sensor.startMeasure();          // start measurement with default settings
+   sensor.start();          // start measurement with default settings
    float lux = sensor.readLux();   // read the result  
 }
 ```
@@ -24,21 +24,21 @@ a non-blocking example:
 hp_BH1750 sensor;                   //define the sensor
 void setup()
 {
-  sensor.init(toGround);            // set address and init sensor
+  sensor.begin(BH1750toGround);            // set address and init sensor
   sensor.calibrateTiming();         // calibrate the timings, about 855ms with a bad chip
-  sensor.startMeasure();            // start measurement first time in setup
+  sensor.start();            // start measurement first time in setup
 }
 void loop()
 {
   if (sensor.hasValue()) {          // most important function of this library!
     float lux = sensor.readLux();   // read the result
-    sensor.startMeasure();          // only start the next measurement after getting the result 
+    sensor.start();          // only start the next measurement after getting the result 
     //do time consuming calculations here AFTER a new measurement was started.    
   }
   // do a lot of other stuff here   
 }
 ```
-#### If you always use blocking reads or the non-blocking [hasValue](./hasValue) with ```forceSensor = true```, you don't need a calibration. 
+#### If you always use blocking reads or the non-blocking [hasValue()](./hasValue) with ```forceSensor = true```, you don't need a calibration. 
 
 If your application reads the value at several places, it might be useful to know if the last result was already read.  
 This can be done with [bool processed()](./processed).  
@@ -50,4 +50,4 @@ Before the first measurement, the time is always zero (0).
 
 However, if you design your applications like above, there is no reason to use these functions.  
 
-for further details, please refer to [working principle](./working-principle)  
+For further details, please refer to [working principles](./working-principle).  

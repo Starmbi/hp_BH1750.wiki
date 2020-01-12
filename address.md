@@ -1,11 +1,11 @@
 # address
-adjutable address to communicate with this sensor over *wire*.
+adjustable address to communicate with this sensor over *wire*.
 
 ```C++
-num Address
+enum BH1750Address
 {
-  toGround = 0x23,
-  toPower = 0x5C
+  BH1750toGround = 0x23,
+  BH1750toVCC = 0x5C
 };
 ```
 --------
@@ -16,13 +16,13 @@ For the BH1750 there a two available addresses: 0x23 and 0x5C.
 To choose 0x23, you have to connect the address pin to ground.  
 For 0x5C, you have to connect the address pin to VCC.  
 With the breakout boards ```GY-30``` and ```GY-302```, you can connect this pin to 5V or to 3.3V.  
-To make it easier, to choose the right address, the library provides this *enum*.  
+To make it easier, to choose the right address, the library provides this *enum*:  
 
 So just call:
 ```C++
-bool avail = BH1750_1.init(toPower);
-bool avail = BH1750_2.init(toGround);  
+bool avail = BH1750_1.begin(BH1750toVCC);
+bool avail = BH1750_2.begin(BH1750toGround);  
 ```
 No check for correct address.
 
-See also [init](./init)
+See also [begin](./begin)

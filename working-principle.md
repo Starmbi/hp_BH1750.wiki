@@ -3,7 +3,7 @@
 The sensor can measure in 3 different qualities: one ```low quality``` mode and two ```high quality``` modes.  
 To enhance the range, the sampling time is adjustable from 31 to 254.  
 However, this is not a measuring time, but it is called **M**easurement **T**ime **Reg**ister = ***MTreg***.  
-At [Autoranging](#autoranging-function) you can read more about *MTreg*.
+At [autoranging](#autoranging-function) you can read more about *MTreg*.
 
 So, let's take a look at the [datasheet](https://www.mouser.com/datasheet/2/348/bh1750fvi-e-186247.pdf "BH1750") 
 
@@ -63,21 +63,21 @@ And here is a working example of non-blocking readings at the fastest possible t
 hp_BH1750 sensor;                   //define the sensor
 void setup()
 {
-  sensor.init(toGround);            //A: set address and init sensor
+  sensor.begin(BH1750toGround);            //A: set address and init sensor
   sensor.calibrateTiming();         //B: calibrate the timings, about 855ms with a bad chip
-  sensor.startMeasure();            //C: start the first measurement
+  sensor.start();            //C: start the first measurement
 }
 void loop()
 {
   if (sensor.hasValue()) {          //D: most important function of this library!
     float lux = sensor.readLux();   //E: read the result
-    sensor.startMeasure();          //F: start next measurement
+    sensor.start();          //F: start next measurement
   }
   // do a lot of other stuff here     G://
 }
 ```
 ### Some explanations to the code: 
-```At line A:``` We set the address (address pin toGround or toPower)
+```At line A:``` We set the address (address pin toGround or to VCC)
 Also we init the timing parameters according to the datasheet to the most pessimistic values.
 This ensures that the sensor will works correctly even with no calibration.
 
@@ -86,7 +86,7 @@ You can change the two MTreg-values, if you want, for example ```sensor.calibrat
 Since this only needs to be done once for each chip, the values can be stored in the eeprom or set directly in the code after test measurements. This library offers the appropriate functions for this.
 
 ```At line C:``` We start the measurement with default quality and *MTreg*.
-You can change this values, for example ```sensor.startMeasure(hp_BH1750_HIGH, 100);```  
+You can change this values, for example ```sensor.start(hp_BH1750_HIGH, 100);```  
 
 ```At line D:``` Here comes the magic. At starting time the sensor sets a internal timer and calculates the conversion time for the given quality and *MTreg*.  
 If you ask ```sensor.hasValue()``` the function will return immediately without reading a value if the calculated conversion time is not finished yet. This is **30 times faster** than asking the sensor!  
@@ -100,7 +100,7 @@ If you are satisfied with a blocking read, the code becomes even easier:
 void loop()
 {
    float lux = sensor.readLux();   //E: read the result
-   sensor.startMeasure();          //F: start next measurement
+   sensor.start();          //F: start next measurement
 }
 ```
 
@@ -116,12 +116,12 @@ Here a table for comparison of the range and precision of different MTreg's and 
 
 | Quality | MTreg | resolution lux | highest lux | time |
 |---------|------:|-------------:|-----------:|-------:|
-| BH1750_LOW   | 31 | 7.4 | 121557 | 7 |
-| BH1750_LOW   | 254 | 0.9 | 14836 | 59 |
-| BH1750_HIGH  | 31 | 1.85 | 121557 | 54 |
-| BH1750_HIGH | 254 | 0.23 | 14836 | 442 |
-| BH1750_HIGH2 | 31 | 0.93 | 60778 | 54 |
-| BH1750_HIGH2 | 254 | 0.11 | 7418 | 442|
+| BH1750_QUALITY_LOW   | 31 | 7.4 | 121557 | 7 |
+| BH1750_QUALITY_LOW   | 254 | 0.9 | 14836 | 59 |
+| BH1750_QUALITY_HIGH  | 31 | 1.85 | 121557 | 54 |
+| BH1750_QUALITY_HIGH | 254 | 0.23 | 14836 | 442 |
+| BH1750_QUALITY_HIGH2 | 31 | 0.93 | 60778 | 54 |
+| BH1750_QUALITY_HIGH2 | 254 | 0.11 | 7418 | 442|
 
 Internally, each lux value is calculated from a 16-bit value (two bytes). This covers a range from 0-65535 digits.   
 You can read it with ```sensor.getRaw()``` instead or additional to ```sensor.getLux()```.  
@@ -135,13 +135,13 @@ With the lowest *MTreg* of 31 you can reach **60778** Lux, but only have a resol
 If you need more then **60778** Lux, you have to switch to from quality ```HIGH2```" to quality ```HIGH```.  
 This doubles your range to **121557** Lux, but also halves the resolution.
  
-Now let's explain the difference between quality ```BH1750_LOW``` and ```BH1750_HIGH```  
-As you can see: quality ```BH1750_LOW``` and quality ```BH1750_HIGH``` have the same range (highest lux).  
-But the conversion time of ```BH1750_LOW``` is 7.5 times faster than ```BH1750_HIGH``` (442 ms against 59ms at MTreg 254).  
-The drawback is the resolution: ```BH1750_LOW``` x is 4 times less sensitive:  
+Now let's explain the difference between quality ```BH1750_QUALITY_LOW``` and ```BH1750_QUALITY_HIGH```  
+As you can see: quality ```BH1750_QUALITY_LOW``` and quality ```BH1750_QUALITY_HIGH``` have the same range (highest lux).  
+But the conversion time of ```BH1750_QUALITY_LOW``` is 7.5 times faster than ```BH1750_QUALITY_HIGH``` (442 ms against 59ms at MTreg 254).  
+The drawback is the resolution: ```BH1750_QUALITY_LOW``` x is 4 times less sensitive:  
  
-With quality ```BH1750_HIGH``` you will read raw data like: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...  
-With quality ```BH1750_LOW ``` you will read raw data like: 0, 0, 0, 0, 4, 4, 4, 4, 8, 8, ...  
+With quality ```BH1750_QUALITY_HIGH``` you will read raw data like: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ...  
+With quality ```BH1750_QUALITY_LOW ``` you will read raw data like: 0, 0, 0, 0, 4, 4, 4, 4, 8, 8, ...  
  
 But 4 times less sensitivity against 7.5 times faster conversion time is a good deal!  
  
@@ -161,7 +161,7 @@ With one line of code, all this can be done for you!
  if (sensor.hasValue()) {          
    float lux = sensor.readLux();   
    sensor.adjustSettings(90);     //new line!
-   sensor.startMeasure();          
+   sensor.start();          
  }
  ```
  
@@ -181,7 +181,7 @@ You can easily force this with a second parameter for the function:
 ```sensor.adjustSettings(90,TRUE);```  
 
 Here the declaration of the function:  
-```void adjustSettings(byte Percent = 50, bool forcePreShot=false);```  
+```void adjustSettings(byte percent = 50, bool forcePreShot=false);```  
 
-If you start the measurement in quality ```BH1750_HIGH``` OR ```BH1750_HIGH2```, this function will switch between this qualities if necessary.  
-If we start the measurement in quality ```BH1750_LOW``` it will stay at this quality because it assumes that you want the highest speed.
+If you start the measurement in quality ```BH1750_QUALITY_HIGH``` OR ```BH1750_QUALITY_HIGH2```, this function will switch between this qualities if necessary.  
+If we start the measurement in quality ```BH1750_QUALITY_LOW``` it will stay at this quality because it assumes that you want the highest speed.

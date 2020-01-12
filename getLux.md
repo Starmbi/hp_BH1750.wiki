@@ -6,21 +6,50 @@ float getLux();
 --------
 ### result ```float``` ###
 The brightness as value calculated as Lux.  
-Depending at the settings from [Quality](./setQuality) and [MTreg](./setMtreg), you can get values between 0.11 Lux and 121.557 Lux.
+Depending at the settings from [BH1750Quality](./setQuality) and [MTreg](./setMtreg), you can get values between 0.11 Lux and 121.557 Lux.
 See also [getRaw()](./getRaw).
 
 ### Hints:
-To use this function, a measurement must be started before. [startMeasure()](./startMeasure)  
+To use this function, a measurement must be started before. [start()](./start)  
 With this function you can **not** initate a measurement.  
-If you call this function before the measurement was finished, the function returns after the measurement is done.  
-For a non blocking read, please use the function [hasValue()](./hasValue).  
-This function can be used several times also in conjunction with [getRaw()](./getRaw).  
-If you want to know if the value was already read, you may ask for it with [bool processed()](./processed).  
+
+You can use this function in two ways:
+* As a blocking read to the sensor.
+* As a nonblocking read ***after*** the function ***hasValue()*** returns true.  
+
+### Blocking Snippet:
+```C++
+void loop()
+{  
+  BH1750.start();
+  float value = BH1750.getLux();  //returns if measurement finished
+}
+```  
+If you call the function ```getLux()``` before the measurement was finished, the function returns after the measurement is done.  
+
+### Non- blocking Snippet:
+```C++
+void loop()
+{  
+  BH1750.start();
+  if (BH1750.hasValue() == true)  //returns 
+  {
+    float value = BH1750.getLux();
+  }
+}
+```  
+ 
+For a non blocking read, please use the function [hasValue()](./hasValue) in conjunction with *getLux()*.  
+
+After ```hasValue()``` is true, you can use this function several times also in conjunction with [getRaw()](./getRaw) without doing a physically read to the sensor.  
+
+If you want to know if the value was read already, you may ask for it with [bool processed()](./processed)
+
 
 The formula to calculate Lux from the raw value:  
 ```Lux = raw value / luxFactor * Faktor * 69 / MTreg```.  
 
-The faktor is 1 for ***Quality*** ```BH1750_HIGH``` and ```BH1750_LOW``` and 0.5 for ***Quality*** ```BH1750_HIGH2```.  
+The faktor is **1** for *BH1750Quality* ```BH1750_QUALITY_HIGH``` and ```BH1750_QUALITY_LOW``` and *0.5* for *BH1750Quality* ```BH1750_QUALITY_HIGH2```.  
 
 In the formula above you will notice the term ```luxFactor```.  
 You can adjust this value, to calibrate the sensor.  

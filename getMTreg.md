@@ -1,17 +1,17 @@
-## getMTreg
-returns the current used MTreg.
+## getMtreg
+returns the current used Mtreg.
 
 ---------------
 ```C++
-byte getMTreg();
+byte getMtreg();
 ```
 
 ---------
 
 ### Result ```byte```
-a value between ```MTregLow``` (default = 31) and ```MTregHigh``` (default = 254)
+a value between ```BH1750_MTREG_LOW``` (default = 31) and ```BH1750_MTREG_HIGH``` (default = 254)
 
 --------
 
-for further details please refer to [setMTreg()](./setMTreg).
+for further details please refer to [writeMtreg()](./writeMtreg).
 

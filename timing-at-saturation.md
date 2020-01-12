@@ -7,10 +7,13 @@ Every time the sensor was saturated, the conversion time was shorter than usual.
 *The brighter the light at saturation, the shorter the conversion time!*  
 
 I suspected that the chip, when saturated, would terminate the measurement prematurely.  
-Since the raw value is saturated, it is useless, but the conversion time still has a reaction to the light.  
+Since the raw value is saturated, it is useless, but the conversion time still has a reaction to the light.
+
+So, i asked myself:
+
 ### Can we use the conversion time to calculate the brightness at saturation?  
 
-So I made the following thesis:  
+I made the following thesis:  
 When the conversion time is halved, the brightness is twice as high as the highest value.  
 We can calulate a factor from the *expected* time and the *obtained* time.  
 ```factor = time(expected)/time(measured)```  
@@ -47,13 +50,13 @@ I did not write a function for this hack, because with this library, you only ne
 #include <Arduino.h>
 hp_BH1750 BH1750;
 void setup() {
-  BH1750.init(toGround); // or toPower
+  BH1750.begin(BH1750toGround); // or BH1750toVCC
   BH1750.calibrateTiming();
 }
 void loop() {
-  BH1750.startMeasure(BH1750_HIGH2, 254);
+  BH1750.start(BH1750_QUALITY_HIGH2, 254);
   float val = BH1750.getLux();
-  if (BH1750.saturated()) val = val * BH1750.getMTregTime() / BH1750.getTime();// additional line for the hack!
+  if (BH1750.saturated()) val = val * BH1750.getMtregTime() / BH1750.getTime();// additional line for the hack!
 }
 ``` 
 The example above is a blocking read to sensor.
@@ -64,15 +67,15 @@ For a non-blocking read it looks like this:
 #include <Arduino.h>
 hp_BH1750 BH1750;
 void setup() {
-  BH1750.init(toGround); // or toPower
+  BH1750.begin(BH1750toGround); // or BH1750toVCC
   BH1750.calibrateTiming();
-  BH1750.startMeasure(BH1750_HIGH2, 254); // start initial measurement in setup
+  BH1750.start(BH1750_QUALITY_HIGH2, 254); // start initial measurement in setup
 }
 void loop() {
   if (BH1750.hasValue(true)) {
   float val = BH1750.getLux();
-    if (BH1750.saturated()) val = val * BH1750.getMTregTime() / BH1750.getTime();// additional line for the hack!
-    BH1750.startMeasure(BH1750_HIGH2, 254);
+    if (BH1750.saturated()) val = val * BH1750.getMtregTime() / BH1750.getTime();// additional line for the hack!
+    BH1750.start(BH1750_QUALITY_HIGH2, 254);
   }
   //do a lot of stuff here
 }
@@ -80,5 +83,5 @@ void loop() {
 
 Have a look to ```if (BH1750.hasValue(true)) {```.  
 With the parameter ```true``` we force a reading to the sensor.  
-Without this parameter, ```hasValue``` will only read a value from then sensor after the *calculated* time.
+Without this parameter, ```hasValue()``` will only read a value from then sensor after the *calculated* time, which will be longer.
 Please refer to [hasValue()](./hasValue).

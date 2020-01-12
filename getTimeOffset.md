@@ -11,5 +11,5 @@ int getTimeOffset();
 ### Result ```int```
 
 --------
-for further details please refer to [setTimeOffset](./setTimeOffset).
+for further details please refer to [setTimeOffset()](./setTimeOffset).
 

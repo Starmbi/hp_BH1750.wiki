@@ -32,15 +32,15 @@ With my brightest torch, I saturated the sensor and measured the maximum raw dat
 
 [[/media/raw_at_sat.png]]
 
-At quality BH1750_HIGH2 below of *MTreg* **5** the maximum value of 65535 decreases!  
-At quality BH1750_LOW and BH1750_HIGH, below of *MTreg* **10** the maximum value of 65535 decreases.  
+At quality BH1750_QUALITY_HIGH2 below of *MTreg* **5** the maximum value of 65535 decreases!  
+At quality BH1750_QUALITY_LOW and BH1750_QUALITY_HIGH, below of *MTreg* **10** the maximum value of 65535 decreases.  
 
 If we calculate the Lux values from this raw data we will obtain this diagram:  
 
 [[/media/lux_at_sat.png]]
 
-At Quality BH1750_HIGH2 the maximum value you can measure is 383479 LUX at MTreg 5.  
-At Quality BH1750_HIGH / BH1750_LOW the maximum value you can measure is 376826 LUX at MTreg 10.  
+At quality BH1750_QUALITY_HIGH2 the maximum value you can measure is 383479 LUX at MTreg 5.  
+At quality BH1750_QUALITY_HIGH / BH1750_QUALITY_LOW the maximum value you can measure is 376826 LUX at MTreg 10.  
 That's at least three times more than the data sheet offers.  
 ### I suppose the reason for the limitation to MTreg 31, is the strong variation in quality of the chips.  
 ### So, with every individual sensor you will probably get other results or even wrong data!  

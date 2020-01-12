@@ -1,10 +1,10 @@
-# getMTregTime  
+# getMtregTime  
 returns the estimated conversion time.
 
 ```C++
- unsigned int getMTregTime();
- unsigned int getMTregTime(byte MTreg);
- unsigned int getMTregTime(byte MTreg, Quality quality);
+ unsigned int getMtregTime();
+ unsigned int getMtregTime(byte mtreg);
+ unsigned int getMtregTime(byte mtreg, Quality quality);
 ```
 --------
 ### result ```unsigned int``` ###
@@ -12,19 +12,19 @@ The estimated time in millisecond for the sampling time at a given *Quality* and
   
 -----
 
-### Parameter ```byte MTreg```
-a value between ``` MTregLow``` (default = 31) and ```MTregHigh``` (default 254).  
-see [setMtreg()](./setMTreg) or [working principles](./working-principles) for more details.  
+### Parameter ```byte mtreg```
+a value between ``` BH1750_MTREG_LOW``` (default = 31) and ```BH1750_MTREG_HIGH``` (default 254).  
+see [writeMtreg()](./writeMtreg) or [working principles](./working-principle) for more details.  
 
 ----------
 
-### Parameter ```Quality quality```
+### Parameter ```BH1750Quality quality```
 ```C++
-enum Quality
+enum BH1750Quality
 {
-  BH1750_HIGH = 0x20,
-  BH1750_HIGH2 = 0x21,
-  BH1750_LOW = 0x23,
+BH1750_QUALITY_HIGH = 0x20,
+BH1750_QUALITY_HIGH2 = 0x21,
+BH1750_QUALITY_LOW = 0x23,
 };
 ```
 see [setQuality](./setQuality) for more details.  
@@ -39,6 +39,6 @@ If you call the function without [calibrate](./calibrateTiming) the sensor befor
 
 An example how to obtain the lowest and highest conversion time at a given Quality:
 ```C++
-unsigned int low = getMTregTime(MTregLow , BH1750_HIGH);
-unsigned int high = getMTregTime(MTregHigh , BH1750_HIGH);
+unsigned int low = getMtregTime(BH1750_MTREG_LOW , BH1750_QUALITY_HIGH);
+unsigned int high = getMtregTime(BH1750_MTREG_HIGH , BH1750_QUALITY_HIGH);
 ```
