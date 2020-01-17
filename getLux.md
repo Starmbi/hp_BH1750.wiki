@@ -6,8 +6,14 @@ float getLux();
 --------
 ### result ```float``` ###
 The brightness as value calculated as Lux.  
-Depending at the settings from [BH1750Quality](./setQuality) and [MTreg](./setMtreg), you can get values between 0.11 Lux and 121.557 Lux.
+Depending at the settings from [BH1750Quality](./setQuality) and [MTreg](./setMtreg), you can get values between 0.11 Lux and 121.557 Lux.  
+
+On communication error, the result will be **0**.  
+The [sampling time](./getTime) will be **999**.  
+
 See also [getRaw()](./getRaw).
+
+-------
 
 ### Hints:
 To use this function, a measurement must be started before. [start()](./start)  
