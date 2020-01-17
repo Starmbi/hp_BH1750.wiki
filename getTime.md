@@ -7,7 +7,9 @@ unsigned int getTime();
 --------
 
 ### result ```unsigned int``` ###
-Time in milliseconds since a measurement was started.  
+Time in milliseconds since the last measurement was started.  
+
+On communication error, the time will be **999**.
 
 -----
 
