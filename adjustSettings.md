@@ -69,3 +69,5 @@ Here we use a function ```saturated()``` and ask the sensor if the last value is
 Instead of printing a asterisk here we ignore the saturated value from printing.  
 
 For an example see [calcSettings()](./calcSettings)
+
+If you use **auto ranging** with the [MTreg hack](./adjust-MTreg) you should take [that remark](./adjust-mtreg/#Limitations-of-auto-ranging) into account.
