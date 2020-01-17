@@ -13,7 +13,7 @@ float calcLux(int raw);
 float calcLux(int raw, Quality quality, int mtreg);
 ```
 On communication error, the result will be **0**.  
-The [sampling time](./getTime) will be **999**  
+The [sampling time](./getTime) will be **999**.  
 
 -----
 
