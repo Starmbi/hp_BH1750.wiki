@@ -52,4 +52,25 @@ As each sensor quality is different, there is no fix for this.
 To alleviate this problem, you should use ***adjustSettings*** with the parameter ***forcePreShot = true***.
 ```C++
 bool adjustSettings(byte percent = 50, bool forcePreShot = false);
-``
+```
+---
+## Hacking guide
+
+### You do it on your own risk!
+
+* Please go to this library in your local library folder.  
+  Often the path is: "C:\Users\ <*user name*> \Documents\Arduino\libraries\hp_BH1750\src\".
+* Create a backup copy of the File ***hp_BH1750.h***.  
+* Open the file ***hp_BH1750.h*** with a text editor and change the line:  
+   ```BH1750_MTREG_LOW = 31,``` to  
+   ```BH1750_MTREG_LOW = 1,```.  
+   
+* Save the file and compile the sketch again.
+* Now you can check, up to which MTreg your sensor works correctly.  
+  For example try the sketch ***sweep_Mtreg.ino*** in the folder ***examples***.  
+  (File -> examples -> hp_BH1750 -> sweep_Mtreg.ino)
+* It is quite unlikely that the sensor will be damaged, if it operates outside its specification.
+  My sensors are working without any problems with MTreg's down to 1! :-)
+
+* To restore the original settings, change back to ```BH1750_MTREG_LOW = 31,```", or restore the **hp_BH1750.h** with your backup copy.
+* **You have to compile the sketch again.**
