@@ -47,7 +47,7 @@ That's at least three times more than the data sheet offers.
 
 ----
 ## Limitations of auto ranging
-If you use the [autor ranging function](./adjustSettings) with this hack, you will not be able to get the lowest *MRreg's*, because the library assumes that the highest raw data always will be 65535.  
+If you use the [autor ranging function](./adjustSettings) with this hack, you will not be able to get the lowest *Mtreg's*, because the library assumes that the highest raw data always will be 65535.  
 As each sensor quality is different, there is no fix for this.  
 To alleviate this problem, you should use ***adjustSettings*** with the parameter ***forcePreShot = true***.
 ```C++
