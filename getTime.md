@@ -1,5 +1,5 @@
 # getTime  
-returns the last conversion time.
+returns the last conversion time in milliseconds.
 
 ```C++
 unsigned int getTime();
