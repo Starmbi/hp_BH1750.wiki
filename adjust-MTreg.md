@@ -4,7 +4,7 @@
 In the datasheet you will find the information that you can adjust the sensitvity and the range of brightness by *MTreg*.  
 The *MTreg* is proportional to the conversion time.  
 
-To calculate the conversion time in milliseconds you need a [calibration](./calibrateSettings) , because the timing is chip-dependent an has differences up to 50%!  
+To calculate the conversion time in milliseconds you need a [calibration](./calibrateTiming) , because the timing is chip-dependent an has differences up to 50%!  
 
 The range of MTreg is from **31** to **254** and typically corresponds to conversion times from 54 ms to 442 ms at high quality.  For low quality you only need 7 ms to 59 ms.  
 
