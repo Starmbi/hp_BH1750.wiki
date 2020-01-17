@@ -27,6 +27,6 @@ With the ask for the value you do the first poll after starting the measurement.
 So your time will be 1000 millisconds!  
   
 The solution is to keep your loop responsive.  
-How this can be achieved is shown at [working principles](./working-principle).
-Also have a look at the sketch **TestSuite.ino** in the folder **examples**.
-(File -> Examples -> hp_BH1750 -> TestSuite.ino)
+How this can be achieved is shown at [working principles](./working-principle).  
+Also have a look at the sketch **TestSuite.ino** in the folder **examples**.  
+(File -> Examples -> hp_BH1750 -> TestSuite.ino)  
