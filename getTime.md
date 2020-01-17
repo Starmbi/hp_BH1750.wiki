@@ -18,7 +18,7 @@ On communication error, the time will be **999**.
 Unfortunately this sensor has no possibility to tell us the conversion time.  
 I you need this time, you have to poll the sensor as fast as possible to get a exact result.  
 This library tries to minimize the polls.  
-So, only if a command for polling the sensor is executed this is used to count the time.  
+So, only if a command for polling the sensor is executed, this is used to count the time.  
 
 Let's assume, that the sensor has a conversion time of 500 milliseconds.  
 You initiates a measurement and after this, you do a time consuming operation of 1000 milliseconds.  
@@ -28,3 +28,5 @@ So your time will be 1000 millisconds!
   
 The solution is to keep your loop responsive.  
 How this can be achieved is shown at [working principles](./working-principle).
+Also have a look at the sketch **TestSuite.ino** in the folder **examples**.
+(File -> Examples -> hp_BH1750 -> TestSuite.ino)
