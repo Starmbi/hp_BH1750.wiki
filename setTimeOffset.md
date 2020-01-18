@@ -38,3 +38,6 @@ After you get your result, you can ask with [getReads()](./getReads) for the num
 
 Useful tools, to study this behaviour are the functions [getTime()](./getTime) and [getReads()](./getReads).  
 You should run the Sketch **TestSuit.ino**, to see this and other functions in action.  
+
+Changes to the **timeOffset** doesn't influence the [timeout value](./setTimeout).  
+A change in this value, also does not affect a current running measurement.  
