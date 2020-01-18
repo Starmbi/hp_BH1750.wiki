@@ -41,6 +41,7 @@
 * [getQuality](./getQuality)
 * [getTimeOffset](./getTimeOffset)
 * [getMtreg](./getMtreg)
+* [getPercent](./getPercent)
 * [getReads](./getReads)
 * [getTime](./getTime)
 * [getMtregTime](./getMtregTime) 
