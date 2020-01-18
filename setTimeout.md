@@ -2,7 +2,8 @@
 ---------
 Sets a timeout, to wait if no valid value at the estimated time measured.  
 This only happens if the raw data result is zero (below 0.11 Lux at Quality ```BH1750_QUALITY_HIGH2``` and ```MTreg = 254```).  
-If you set a new timeout hile the senor is busy, it will directly affect the current running measurement.  
+
+Changing this value, does not affect a current running measurement.  
 The timeout is not affected by [setTimeOffset()](./setTimeOffset).  
 
 --------
