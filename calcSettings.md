@@ -6,7 +6,7 @@ There already exists an **auto ranging** function [adjustSettings()](./adjustSet
 This function is only useful if you want to create your own **auto ranging** function.  
 
 ```C++
- void calcSettings(unsigned int value, BH1750Quality &qual, byte &mtreg, byte Prozent);
+ void calcSettings(unsigned int value, BH1750Quality &qual, byte &mtreg, byte percent);
 ```
 --------
 ### result ```void``` ###
