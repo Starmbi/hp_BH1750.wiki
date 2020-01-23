@@ -21,13 +21,13 @@ To make it easier, to choose the right address, the library provides a ***enum**
 enum BH1750Address
 {
   toGround = 0x23,
-  BH1750toVCC = 0x5C
+  BH1750_TO_VCC = 0x5C
 };
 ```
 So just call:
 ```C++
-bool avail = BH1750_1.begin(BH1750toVCC);
-bool avail = BH1750_2.begin(BH1750toGround);  
+bool avail = BH1750_1.begin(BH1750_TO_VCC);
+bool avail = BH1750_2.begin(BH1750_TO_GROUND);  
 ```
 No check for correct address.
 

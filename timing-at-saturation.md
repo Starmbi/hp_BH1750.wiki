@@ -50,7 +50,7 @@ I did not write a function for this hack, because with this library, you only ne
 #include <Arduino.h>
 hp_BH1750 BH1750;
 void setup() {
-  BH1750.begin(BH1750toGround); // or BH1750toVCC
+  BH1750.begin(BH1750_TO_GROUND); // or BH1750_TO_VCC
   BH1750.calibrateTiming();
 }
 void loop() {
@@ -67,7 +67,7 @@ For a non-blocking read it looks like this:
 #include <Arduino.h>
 hp_BH1750 BH1750;
 void setup() {
-  BH1750.begin(BH1750toGround); // or BH1750toVCC
+  BH1750.begin(BH1750_TO_GROUND); // or BH1750_TO_VCC
   BH1750.calibrateTiming();
   BH1750.start(BH1750_QUALITY_HIGH2, 254); // start initial measurement in setup
 }
