@@ -6,4 +6,4 @@ bool powerOff();
 ```
 -----------
 ##  result ```boolean``` 
-returns true if comunication was succsessful.
+returns true if communication was successful.
