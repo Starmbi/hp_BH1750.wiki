@@ -1,5 +1,5 @@
 # getRaw  
-this is a blocking function that reads the brightness value from the sensor.  
+This is a blocking function that reads the brightness value from the sensor.  
 ```C++
 unsigned int getRaw();
 ```
@@ -19,11 +19,11 @@ The [sampling time](./getTime) will be **999**.
 
 ### Hints:
 To use this function, a measurement must be started before. [start()](./start)  
-With this function you can **not** initate a measurement.  
+With this function you can **not** initiate a measurement.  
 
 You can use this function in two ways:
 * As a blocking read to the sensor.
-* As a nonblocking read ***after*** the function ***hasValue()*** returns true.  
+* As a non blocking read ***after*** the function ***hasValue()*** returns true.  
 
 ### Blocking Snippet:
 ```C++
