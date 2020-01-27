@@ -5,7 +5,7 @@ a non-blocking function that asks for a new value.
  bool hasValue(bool forceSensor = false);
 ```
 --------
-### result ```boolean``` ###
+### result ```Boolean``` ###
 **true** if a new value is measured.
   
 -----

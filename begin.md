@@ -6,7 +6,7 @@ This will ensure, that you always get valid results.
 bool begin(byte address, TwoWire *myWire = &Wire);
 ```
 --------
-### result ```boolean``` ###
+### result ```Boolean``` ###
 *true* if a device found at the address.
   
 -----

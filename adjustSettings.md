@@ -7,7 +7,7 @@ This function also allows to start a short test measurement (~10 ms) and calcula
 ```c++
 bool adjustSettings(byte percent = 50, bool forcePreShot = false);
 ```
-### result ```boolean``` ###  
+### result ```Boolean``` ###  
 
 *true* if communication was succssefull.  
 

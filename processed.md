@@ -5,7 +5,7 @@ returns *true* if the last value was already read by the application.
  bool processed();
 ```
 --------
-### result ```boolean``` ###
+### result ```Boolean``` ###
 *true* the value was already read by the application.
   
 -----

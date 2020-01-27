@@ -8,7 +8,7 @@ In this mode, you are not able to control the sensor in the way this library doe
  bool start(BH1750Quality quality, byte mtreg);
 ```
 --------
-### result ```boolean``` ###
+### result ```Boolean``` ###
 *true*, on succsessfull communication.  
 This command is send physically to the sensor.  
 Internally the Quality is always sended.

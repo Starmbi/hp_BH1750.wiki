@@ -7,7 +7,7 @@ Please read [working-principle](./working-principle) if you are not familiar wit
 bool writeMtreg(byte mtreg);
 ```
 --------
-### result ```boolean``` ###
+### result ```Boolean``` ###
 *true* if succsessfull communication.
 This command is send physically to the sensor.  
 
