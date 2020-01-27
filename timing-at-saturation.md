@@ -15,7 +15,7 @@ So, i asked myself:
 
 I made the following thesis:  
 When the conversion time is halved, the brightness is twice as high as the highest value.  
-We can calulate a factor from the *expected* time and the *obtained* time.  
+We can calculate a factor from the *expected* time and the *obtained* time.  
 ```factor = time(expected)/time(measured)```  
 At saturation this value is always higher than 1.  
 With this factor we multiply our saturated value and will get a higher value.  
