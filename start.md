@@ -1,7 +1,7 @@
 # start  
 
 initiates a single Measurement.  
-If you come from other libraries, here you will **not** find a continuos measurement mode!  
+If you come from other libraries, here you will **not** find a continuous measurement mode!  
 In this mode, you are not able to control the sensor in the way this library does.
 ```C++
  bool start();
@@ -9,9 +9,9 @@ In this mode, you are not able to control the sensor in the way this library doe
 ```
 --------
 ### result ```Boolean``` ###
-*true*, on succsessfull communication.  
+*true*, on successful communication.  
 This command is send physically to the sensor.  
-Internally the Quality is always sended.
+Internally, the Quality is always sent.
 
 ----
 
