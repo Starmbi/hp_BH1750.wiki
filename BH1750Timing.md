@@ -1,5 +1,5 @@
 # BH1750Timing  
-*structure* that is used to store and manage the timing behaviour of the sensor.  
+*structure* that is used to store and manage the timing behavior of the sensor.  
 This structure will be filled at [begin](./begin) with the recommended settings from the data sheet.  
 The function [calibrateTiming()](./calibrateTiming) will alter this settings to optimum settings for each Sensor.  
 
@@ -23,7 +23,7 @@ No access to *wire* is necessary.
 ### Structure:
 
 For the quality ```BH1750_QUALITY_HIGH``` and ```BH1750_QUALITY_LOW```, conversion times for 2 different *MTreg's*/sensitivities are measured.  
-There is no need to measure also ```BH1750_QUALITY_HIGH2```, as it has the same timing behaviour than ```BH1750_QUALITY_HIGH```.  
+There is no need to measure also ```BH1750_QUALITY_HIGH2```, as it has the same timing behavior than ```BH1750_QUALITY_HIGH```.  
 
 This results in 4 values.  
 The 2 *MTreg's*/sensitivities are stored in ```mtregLow``` and ```mtregHigh```.  
@@ -55,10 +55,10 @@ The best or *"typical"* values will look like this:
 | Quality LOW | 7.2 ms | 59 ms |
 | Quality HIGH | 54 ms | 442 ms |
 ----------  
-With this values for each *MTreg*, the appropiate time can be interpolated with the formula:  
+With this values for each *MTreg*, the appropriate time can be interpolated with the formula:  
 
 [[/media/color10.svg]]
 
 Of course a linear equation with an offset would be easier to calculate.  
 But the memory requirement would not be smaller anyway.
-And also, here we have easy to interpretable values. 
+And also, here we have easy to interpret able values. 
