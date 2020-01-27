@@ -8,7 +8,7 @@ a blocking example:
 hp_BH1750 sensor;                   //define the sensor
 void setup()
 {
-  sensor.begin(BH1750_TO_GROUND);            // set address and init sensor
+  sensor.begin(BH1750_TO_GROUND);            // set address and initialize sensor
   sensor.calibrateTiming();         // calibrate the timings, about 855ms with a bad chip
  }
 void loop()
@@ -24,7 +24,7 @@ a non-blocking example:
 hp_BH1750 sensor;                   //define the sensor
 void setup()
 {
-  sensor.begin(BH1750_TO_GROUND);            // set address and init sensor
+  sensor.begin(BH1750_TO_GROUND);            // set address and initialize the sensor
   sensor.calibrateTiming();         // calibrate the timings, about 855ms with a bad chip
   sensor.start();            // start measurement first time in setup
 }
