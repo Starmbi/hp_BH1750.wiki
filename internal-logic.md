@@ -21,7 +21,7 @@ This is done by the hardware!
 
 Let's look at the last two points above.  
 
-***Nearly all other librarys treats this wrong!***  
+***Nearly all other libraries treats this wrong!***  
 If quality or *MTreg* is set the value will be stored in the library and used to calculate the next value.  
 A way to avoid this, is to interrupt the running measure, set the values and start the next measurement.  
 With this library you can set quality and MTreg every time and will get always the right results.  
