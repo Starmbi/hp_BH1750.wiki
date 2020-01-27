@@ -3,7 +3,7 @@
 The sensor can measure in 3 different qualities: one ```low quality``` mode and two ```high quality``` modes.  
 To enhance the range, the sampling time is adjustable from 31 to 254.  
 However, this is not a measuring time in seconds or milliseconds, but it is called **M**easurement **T**ime **Reg**ister = ***MTreg***.  
-At [Auto ranging](#autoranging-function) you can read more about *MTreg*.
+At [Auto ranging](#auto ranging-function) you can read more about *MTreg*.
 
 So let's take a look at the [datasheet](https://www.mouser.com/datasheet/2/348/bh1750fvi-e-186247.pdf "BH1750") 
 
@@ -15,7 +15,7 @@ So let's take a look at the [datasheet](https://www.mouser.com/datasheet/2/348/b
 These timings refer to the default *MTreg* value of 69.  
 As you can see, for ```high quality``` we have a deviation between 120 and 180 milliseconds! Thats is a difference of 50%!  
 
-### This difference of time is chip dependend and will never change.
+### This difference of time is chip depended and will never change.
 
 If you bought a good chip, the time is close to 120 ms, if you bought a bad chip it is 180 ms.  
 
@@ -29,7 +29,7 @@ But how do we find out how good our chip really is? Unfortunately it is not that
 So if you start a measurement and read out the value directly afterwards, you will *not* get a new value, but the value of the *last measurement* before that.  
 The only way to get the result as fast as possible, is to ask the sensor until you get a different result.  
 If you have a busy application this is no good solution, as communication over the I2C bus consumes a lot of time.  
-And if the brightnesses are the same for successive measurements, you will never notice when you get a new result.  
+And if the brightness are the same for successive measurements, you will never notice when you get a new result.  
 
 ### And here comes one trick of the library: ###  
 It is possible to reset the data register to zero (0) before starting a measurement.  
@@ -64,7 +64,7 @@ And here is a working example of non-blocking readings at the fastest possible t
 hp_BH1750 sensor;                   //define the sensor
 void setup()
 {
-  sensor.begin(BH1750_TO_GROUND);            //A: set address and init sensor
+  sensor.begin(BH1750_TO_GROUND);            //A: set address and initialize the sensor
   sensor.calibrateTiming();         //B: calibrate the timings, about 855ms with a bad chip
   sensor.start();            //C: start the first measurement
 }
@@ -79,10 +79,10 @@ void loop()
 ```
 ### Some explanations to the code: 
 ```At line A:``` We set the address (address pin BH1750_TO_GROUND or BH1750_TO_VCC)
-Also we init the timing parameters according to the datasheet to the most pessimistic values.
+Also we initialize the timing parameters according to the datasheet to the most pessimistic values.
 This ensures that the sensor will works correctly even with no calibration.
 
-```At line B:``` We calibrate the Sensor. For this we use by default the highest and lowest MTreg's (31 and 254) at both qualitys.
+```At line B:``` We calibrate the Sensor. For this we use by default the highest and lowest MTreg's (31 and 254) at both qualities.
 You can change the two MTreg-values, if you want, for example ```sensor.calibrateTiming(50,150);```  
 Since this only needs to be done once for each chip, the values can be stored in the eeprom or set directly in the code after test measurements. This library offers the appropriate functions for this.  
 The easiest way is to always calibrate the sensor in the *setup* section, as shown above.
@@ -93,7 +93,7 @@ You can change this values, for example ```sensor.start(BH1750_QUALITY_HIGH, 100
 ```At line D:``` Here comes the magic. At starting time the sensor sets a internal timer and calculates the conversion time for the given quality and *MTreg*.  
 If you ask ```sensor.hasValue()``` the function will return immediately without reading a value if the calculated conversion time is not finished yet. This is **30 times faster** than asking the sensor!  
 
-So we jump directly to ```line G:``` and can read other sensors, do some calculations, wait for keypresses and so on...  
+So we jump directly to ```line G:``` and can read other sensors, do some calculations, wait for key presses and so on...  
 Now we cycle into the loop until the calculated conversion time is over. Then the sensor will do a true read and delivers the result in line E:.  
 
 If you are satisfied with a blocking read, the code becomes even easier:  
@@ -112,8 +112,8 @@ But what if it is very dark and the result is really zero?
 In this case the sensor waits for an adjustable timeout and then outputs zero as the result. A timeout of 5-10 ms is sufficient.  
 
 Another notable feature of this library is the 
-## Autoranging function
-Why autoranging?  
+## Auto ranging function
+Why auto ranging?  
 
 Here a table for comparison of the range and precision of different MTreg's and qualities:  
 
@@ -169,16 +169,16 @@ With one line of code all this can be done for you!
  ```
  
 Please note the new line ```sensor.adjustSettings(90);``` just before starting a new measurement.  
-This is a very powerfull function.
+This is a very powerful function.
 It takes the last measurement and calculates the new *MTReg* and quality so that we are in the desired range.
 This range is passed to the function as parameter, in this example, ```90``` %.  
 
 If the function detects, that the last result was overexposed, it takes a short measurement (~10 ms) with the lowest quality and resolution and calculate from this value the new *Mtreg* and quality. This short measurement is blocking!  
 
-If there are longer periods between the measurements, the last value is not so meaningful for a new calculation, because the brightness may have changed. In this case it would be better to alway's take a short measurement before the high resolution measurement. You will loose about 10 ms but at low intensities you do not have to repeat a 500 ms measurement.  
+If there are longer periods between the measurements, the last value is not so meaningful for a new calculation, because the brightness may have changed. In this case it would be better to always take a short measurement before the high resolution measurement. You will loose about 10 ms but at low intensities you do not have to repeat a 500 ms measurement.  
 You can easily force this with a second parameter for the function:  
 ```sensor.adjustSettings(90,TRUE);``` Here the declaration of the function:  
 ```void adjustSettings(byte Percent = 50, bool forcePreShot=false);```  
 
 If you start the measurement in quality ```HIGH``` OR ```HIGH2``` this function will switch between this qualities if necessary.  
-If you start the measurement in quality ```LOW``` it will stay at this quality because it asumes that you want the highest speed.  
+If you start the measurement in quality ```LOW``` it will stay at this quality because it assumes that you want the highest speed.  
