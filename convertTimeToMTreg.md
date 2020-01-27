@@ -36,7 +36,7 @@ With this useful function you can convert a *MTreg* into a time in milliseconds.
   byte hundred = BH1750.convertTimeToMtreg(100,HIGH);
   if (hundred>= BH1750_MTREG_LOW && hundred <= BH1750_MTREG_HIGH) start(BH1750_QUALITY_HIGH, hundred);
 ```
-If you have two sensors with a different timing behaviour and want them to measure the same time period:
+If you have two sensors with a different timing behavior and want them to measure the same time period:
 #### Example:
 ```C++
 b1.calibrateSettings();
