@@ -8,7 +8,7 @@ bool writeMtreg(byte mtreg);
 ```
 --------
 ### result ```Boolean``` ###
-*true* if succsessfull communication.
+*true* if successful communication.
 This command is send physically to the sensor.  
 
 ----
