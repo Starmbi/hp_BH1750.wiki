@@ -20,7 +20,7 @@ To reset this value (to default= 0) call ```setTimeOffset(0);```.
 
 ---------------------
 
-### Explaination
+### Explanation
 If you calibrated your sensor, the timings should be fine.  
 Some things can influence the timing. Have a look [here](./timing).  
 With this function, you can do a fine tuning to the timings.
