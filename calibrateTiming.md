@@ -1,11 +1,11 @@
 # calibrateTiming  
-Some improtant points:  
+Some important points:  
 * #### Caused by the hardware every BH1750 has different timings.
 * #### This timings depending on the particular chip and will **never** change.  
-* #### Even if a calibration is not succsessful the sensor will do it's work propperly !  
+* #### Even if a calibration is not successful the sensor will do it's work properly !  
 * #### If you always use blocking reads or the non-blocking function [hasValue](./hasValue) with ```forceSensor = true```, you don't need a calibration!
 
-As each BH1750 have a different timing behaviour, it is advisable to to determine the time response and use this for future measurements.  
+As each BH1750 have a different timing behavior, it is advisable to to determine the time response and use this for future measurements.  
 This is done by this function. After calibration you can use any combination of [BH1750Quality](./setQuality) and [*MTreg*](./setMtreg) with fastest response.  
 The sensor will work up to 50% faster.  
 
@@ -65,7 +65,7 @@ This times are used to calculate the timing parameter for all conditions.
 At default the highest and lowest possible sensitivities e.g. *MTreg's* are used.  
 You can adjust this sensitivities.  
 But be aware: The closer these two values are together, the less accurate the calibration will be.  
-If you do not want to use the [autoranging](./adjustSettings) or measure all the time with the same sensitivity and quality, you may to alter the default values.  
+If you do not want to use the [auto ranging](./adjustSettings) or measure all the time with the same sensitivity and quality, you may to alter the default values.  
 
 What is the benefit to use other values?  
 Stop the time at highest *MTreg* of 254, needs 422 to 633 milliseconds.
