@@ -19,7 +19,7 @@ Sets the timeout in milliseconds.
 Yes, even a negative value is possible, but almost senseless.
 
 ---------------------
-### Explaination
+### Explanation
 When a measurement is started, the last value, that is stored in the sensor is set to zero (0).  
 See [reset()](./reset) and [working principle](./working-principle).  
 
