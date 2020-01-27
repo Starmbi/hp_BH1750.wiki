@@ -5,5 +5,5 @@ As this library only uses the *on time mode*, the sensor enters *power down mode
 bool powerOff();
 ```
 -----------
-##  result ```boolean``` 
+##  result ```Boolean``` 
 returns true if communication was successful.
