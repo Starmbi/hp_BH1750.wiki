@@ -11,7 +11,7 @@ This will done automatically, before starting a new measurement.
 ```
 ----
 ### result ```bool```
-True if communication was succsessfull.  
+True if communication was successful.  
 
 
 
