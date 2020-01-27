@@ -17,11 +17,11 @@ See also [getRaw()](./getRaw).
 
 ### Hints:
 To use this function, a measurement must be started before. [start()](./start)  
-With this function you can **not** initate a measurement.  
+With this function you can **not** initiate a measurement.  
 
 You can use this function in two ways:
 * As a blocking read to the sensor.
-* As a nonblocking read ***after*** the function ***hasValue()*** returns true.  
+* As a non blocking read ***after*** the function ***hasValue()*** returns true.  
 
 ### Blocking Snippet:
 ```C++
@@ -55,7 +55,7 @@ If you want to know if the value was read already, you may ask for it with [bool
 The formula to calculate Lux from the raw value:  
 ```Lux = raw value / luxFactor * Faktor * 69 / MTreg```.  
 
-The faktor is **1** for *BH1750Quality* ```BH1750_QUALITY_HIGH``` and ```BH1750_QUALITY_LOW``` and *0.5* for *BH1750Quality* ```BH1750_QUALITY_HIGH2```.  
+The factor is **1** for *BH1750Quality* ```BH1750_QUALITY_HIGH``` and ```BH1750_QUALITY_LOW``` and *0.5* for *BH1750Quality* ```BH1750_QUALITY_HIGH2```.  
 
 In the formula above you will notice the term ```luxFactor```.  
 You can adjust this value, to calibrate the sensor.  
