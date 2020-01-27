@@ -23,7 +23,7 @@ See [timing at saturation](./timing-at-saturation).
 
 With a ESP8266, I get even at the same lighting condition a small deviation in sampling time.
 As the accuracy of the sampling time simply depends on the polling interval I assume, the the MCU does some internally stuff, which disturbs the timing.  
-Useful tools, to study this behaviour are the functions [getTime()](./getTime) and [getReads()](./getReads).
+Useful tools, to study this behavior are the functions [getTime()](./getTime) and [getReads()](./getReads).
 
 If you calibrate the sensor at light conditions, were you want to measure, the calibration is quite good.
 But, if you really need the fastest results, you may use the function [setTimeOffset()](./setTimeOffset).  
