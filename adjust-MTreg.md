@@ -1,7 +1,7 @@
 ## Hacking the sensor...
 ### ...by adjusting the MTreg.
 
-In the datasheet you will find the information that you can adjust the sensitvity and the range of brightness by *MTreg*.  
+In the datasheet you will find the information that you can adjust the sensitivity and the range of brightness by *MTreg*.  
 The *MTreg* is proportional to the conversion time.  
 
 To calculate the conversion time in milliseconds you need a [calibration](./calibrateTiming) , because the timing is chip-dependent an has differences up to 50%!  
