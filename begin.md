@@ -42,7 +42,7 @@ You can drive this device in *fast wire mode* with ```wire.setClock(400000);```,
 You may even switch this, while running your code.  
 
 ---------
-### Hints and infos:
+### Hints and info's:
 The timing parameters are not stored in the chip itself.
 So, if you do not get valid results, because on heavy manipulations to the timings, you can call ```begin``` again, to reset the sensor or, more easy, just press the reset button on your MCU.
 
