@@ -7,5 +7,5 @@ Only needed before the command [```reset```](./reset)
 bool powerOn();
 ```
 -----------
-##  result ```boolean``` 
+##  result ```Boolean``` 
 returns true if communication was successful.
