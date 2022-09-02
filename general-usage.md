@@ -31,7 +31,7 @@ void setup()
 void loop()
 {
   if (sensor.hasValue()) {          // most important function of this library!
-    float lux = sensor.readLux();   // read the result
+    float lux = sensor.getLux();   // read the result
     sensor.start();          // only start the next measurement after getting the result 
     //do time consuming calculations here AFTER a new measurement was started.    
   }
